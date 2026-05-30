@@ -1,0 +1,13 @@
+# ===== 依賴套件 =====
+# 用 yarn 安裝的套件不進版控,clone 後執行 `yarn install` 即可還原
+node_modules/
+
+# ===== 系統 / 編輯器產生的雜檔 =====
+.DS_Store
+Thumbs.db
+*.log
+.idea/
+.vscode/
+
+# ===== Vercel 本機快取 =====
+.vercel/

@@ -1,13 +1,14 @@
 {
-  "name": "orange-cat-personality-clinic",
+  "name": "occ-codex-version",
   "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
+    "build": "node scripts/generate-data.mjs",
     "generate": "node scripts/generate-data.mjs",
     "validate": "node scripts/generate-data.mjs --validate-only",
     "test:scenarios": "node scripts/test-scenarios.mjs",
-    "test": "npm run generate && npm run test:scenarios",
+    "test": "node scripts/generate-data.mjs && node scripts/test-scenarios.mjs",
     "dev": "python3 -m http.server 4173"
   },
   "dependencies": {

@@ -1,13 +1,13 @@
 {
-  "name": "orange-cat-personality-clinic",
+  "name": "occ-agv-version",
   "version": "1.0.0",
   "description": "Orange Cat Personality Clinic: 16 Broken Personality Types",
   "main": "public/index.html",
   "scripts": {
     "validate": "node scripts/validate.js",
     "compile": "node scripts/compile-data.js",
-    "build": "npm run validate && npm run compile",
-    "dev": "npx -y http-server public -p 8080"
+    "build": "node scripts/validate.js && node scripts/compile-data.js",
+    "dev": "http-server public -p 8080 -c-1"
   },
   "dependencies": {
     "js-yaml": "^4.1.0"
