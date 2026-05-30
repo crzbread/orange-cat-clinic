@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "echo 'No install needed — pure static site.'",
+  "buildCommand": "echo 'No build needed — front-end data files are pre-generated and committed.'",
+  "outputDirectory": "."
+}

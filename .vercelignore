@@ -1,0 +1,4 @@
+# 部署到 Vercel 時不需要上傳的東西(這是純靜態網站,前端不需要這些)
+node_modules
+.git
+.DS_Store
