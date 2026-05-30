@@ -48,9 +48,9 @@
     codex_title:  { zh: "極簡模組化", en: "Minimal & Modular" },
     codex_desc:   { zh: "乾淨留白、以 JavaScript 模組動態渲染,計分邏輯獨立、結構清楚。", en: "Clean whitespace, rendered dynamically with JavaScript modules; scoring logic is separated and the structure is clear." },
 
-    orange_tag:   { zh: "版本三 · Orange Cat", en: "Build 3 · Orange Cat" },
-    orange_title: { zh: "臨床診療單", en: "Clinical Intake Sheet" },
-    orange_desc:  { zh: "仿照診所掛號單/診斷書的版面,附故障型號印章與手繪貓頭,無障礙做得最完整。", en: "Laid out like a clinic intake form, with a fault-code stamp and a hand-drawn cat head; the most complete accessibility." },
+    claude_tag:   { zh: "版本三 · Claude", en: "Build 3 · Claude" },
+    claude_title: { zh: "臨床診療單", en: "Clinical Intake Sheet" },
+    claude_desc:  { zh: "仿照診所掛號單/診斷書的版面,附故障型號印章與手繪貓頭,無障礙做得最完整。", en: "Laid out like a clinic intake form, with a fault-code stamp and a hand-drawn cat head; the most complete accessibility." },
 
     enter:        { zh: "進入體驗 →", en: "Open it →" },
     new_tab:      { zh: " (另開新分頁)", en: " (opens in a new tab)" },

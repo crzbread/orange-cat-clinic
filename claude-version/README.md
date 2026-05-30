@@ -15,7 +15,7 @@ The Examiner is the diagnostician, never a mascot and never given a personal nam
 
 ## Project structure
 
-All paths are relative to the project root (`orange-cat-clinic/`).
+All paths are relative to the project root (`claude-version/`).
 
 | Path | Role |
 | --- | --- |

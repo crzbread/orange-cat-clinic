@@ -3,11 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "description": "橘貓人格診斷所 — 同一份測驗、三個 AI 各自實作的並排比較專案(含比較首頁,可部署到 Vercel)",
-  "//": "這是『根層』設定。透過 yarn workspaces 一次管理三個版本(agv / codex / orange-cat-clinic)。",
+  "//": "這是『根層』設定。透過 yarn workspaces 一次管理三個版本(agv / codex / claude)。",
   "workspaces": [
     "agv-version",
     "codex-version",
-    "orange-cat-clinic"
+    "claude-version"
   ],
   "scripts": {
     "//dev": "在本機啟動靜態伺服器,直接打開首頁,可一路點進三個版本比較",
@@ -18,7 +18,7 @@
     "validate": "yarn workspaces run validate",
     "build:agv": "yarn workspace occ-agv-version build",
     "build:codex": "yarn workspace occ-codex-version build",
-    "build:orange": "yarn workspace occ-orange-cat-clinic build"
+    "build:claude": "yarn workspace occ-claude-version build"
   },
   "devDependencies": {
     "http-server": "^14.1.1"

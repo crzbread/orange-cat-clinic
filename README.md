@@ -18,7 +18,7 @@
 |---|---|---|---|
 | `agv-version/` | Antigravity | 深色玻璃擬態、霓虹光暈 | 單頁狀態機、載入動畫 |
 | `codex-version/` | Codex | 極簡留白 | ES module、計分邏輯獨立 |
-| `orange-cat-clinic/` | Orange Cat | 臨床診療單、故障型號印章 | IIFE、無障礙最完整、驗證最嚴謹 |
+| `claude-version/` | Claude | 臨床診療單、故障型號印章 | IIFE、無障礙最完整、驗證最嚴謹 |
 
 > 💡 表格中的「代稱」只是方便辨識,你可以隨意改名。三個版本彼此獨立,改一個不會動到另一個。
 
@@ -44,7 +44,7 @@
 │   ├── data/               #   └ YAML 原始資料
 │   └── scripts/            #   └ 產生資料 / 情境測試腳本
 │
-├── orange-cat-clinic/      # 版本三:Orange Cat
+├── claude-version/         # 版本三:Claude
 │   ├── index.html
 │   ├── assets/             #   └ app.js、styles.css、產生的 data.js
 │   ├── data/               #   └ YAML 原始資料
@@ -92,7 +92,7 @@ yarn validate       # 只檢查三版的 YAML 格式,不輸出檔案
 ```bash
 yarn build:agv      # 只建 Antigravity 版
 yarn build:codex    # 只建 Codex 版
-yarn build:orange   # 只建 Orange Cat 版
+yarn build:claude   # 只建 Claude 版
 ```
 
 ---
@@ -124,7 +124,7 @@ yarn build:orange   # 只建 Orange Cat 版
    - 三個版本:從首頁卡片點進去,或直接開
      `https://你的網址/agv-version/public/`、
      `https://你的網址/codex-version/`、
-     `https://你的網址/orange-cat-clinic/`
+     `https://你的網址/claude-version/`
 
 ### 方法 B:用 Vercel CLI
 
