@@ -1,0 +1,16 @@
+{
+  "name": "orange-cat-personality-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node scripts/generate-data.mjs",
+    "validate": "node scripts/generate-data.mjs --validate-only",
+    "test:scenarios": "node scripts/test-scenarios.mjs",
+    "test": "npm run generate && npm run test:scenarios",
+    "dev": "python3 -m http.server 4173"
+  },
+  "dependencies": {
+    "yaml": "^2.8.1"
+  }
+}

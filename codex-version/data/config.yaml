@@ -1,0 +1,58 @@
+schemaVersion: 1
+defaultLocale: zh-Hant
+locales:
+  - zh-Hant
+  - en
+dimensions:
+  - id: schedule
+    left: TK
+    right: FF
+    label:
+      zh-Hant: 行程故障模式
+      en: Schedule Failure Mode
+    traits:
+      TK:
+        zh-Hant: 票券保管型
+        en: Ticket Keeper
+      FF:
+        zh-Hant: 地板導航型
+        en: Floor Finder
+  - id: social
+    left: RD
+    right: SB
+    label:
+      zh-Hant: 社交輸出模式
+      en: Social Output Mode
+    traits:
+      RD:
+        zh-Hant: 收據抽屜型
+        en: Receipt Drawer
+      SB:
+        zh-Hant: 零食廣播型
+        en: Snack Broadcast
+  - id: crisis
+    left: DM
+    right: AL
+    label:
+      zh-Hant: 危機姿勢
+      en: Crisis Posture
+    traits:
+      DM:
+        zh-Hant: 損害控管型
+        en: Damage Manager
+      AL:
+        zh-Hant: 警示燈籠型
+        en: Alarm Lantern
+  - id: stimulation
+    left: RC
+    right: NV
+    label:
+      zh-Hant: 刺激飲食
+      en: Stimulation Diet
+    traits:
+      RC:
+        zh-Hant: 例行膠囊型
+        en: Routine Capsule
+      NV:
+        zh-Hant: 新奇販賣型
+        en: Novelty Vendor

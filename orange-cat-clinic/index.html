@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Orange Cat Personality Clinic — a deadpan fake clinical diagnosis of your modern failure mode.">
+  <title>Orange Cat Personality Clinic</title>
+  <link rel="stylesheet" href="assets/styles.css">
+  <!-- data.js MUST load before app.js -->
+  <script defer src="assets/data.js"></script>
+  <script defer src="assets/app.js"></script>
+</head>
+<body>
+  <!--
+    The orange cat head is defined once as a reusable inline SVG <symbol>.
+    Views reference it via <use href="#cat-head">. Asset-free, single accent + ink strokes.
+  -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="cat-head" viewBox="0 0 100 100">
+      <!-- ears -->
+      <path d="M22 30 L18 8 L42 24 Z" fill="var(--orange)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M78 30 L82 8 L58 24 Z" fill="var(--orange)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- face -->
+      <circle cx="50" cy="55" r="34" fill="var(--orange)" stroke="var(--ink)" stroke-width="2.5"/>
+      <!-- lighter muzzle -->
+      <ellipse cx="50" cy="66" rx="22" ry="16" fill="var(--orange-soft)"/>
+      <!-- lid lines above eyes -->
+      <path d="M30 49 q7 -4 14 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <path d="M56 49 q7 -4 14 0" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <!-- half-lidded deadpan eyes (short horizontal rounded rects) -->
+      <rect x="30" y="52" width="14" height="4.5" rx="2.25" fill="var(--ink)"/>
+      <rect x="56" y="52" width="14" height="4.5" rx="2.25" fill="var(--ink)"/>
+      <!-- nose -->
+      <circle cx="50" cy="62" r="2.4" fill="var(--ink)"/>
+      <!-- flat mouth -->
+      <path d="M50 64 L50 69 M50 69 q-6 4 -11 1 M50 69 q6 4 11 1" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linecap="round"/>
+      <!-- whiskers left -->
+      <path d="M24 60 L8 56 M24 65 L7 65 M24 70 L9 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+      <!-- whiskers right -->
+      <path d="M76 60 L92 56 M76 65 L93 65 M76 70 L91 75" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+    </symbol>
+  </svg>
+
+  <main class="page">
+
+    <!-- ============================================================= -->
+    <!-- VIEW 1 — LANDING / INTRO                                       -->
+    <!-- ============================================================= -->
+    <section id="view-intro" class="view card letterhead" aria-labelledby="intro-title">
+      <div class="letterhead__rule"></div>
+
+      <header class="letterhead__top">
+        <div class="clinic-name">
+          <svg class="cat cat--sm" viewBox="0 0 100 100" aria-hidden="true"><use href="#cat-head"/></svg>
+          <span class="clinic-name__text" data-ui="clinic_tagline"></span>
+        </div>
+
+        <!-- Language toggle -->
+        <div class="lang">
+          <span class="lang__label" data-ui="lang_label"></span>
+          <div class="lang__pills" role="group" aria-label="Language">
+            <button type="button" class="pill" data-lang="zh" data-ui="lang_zh"></button>
+            <button type="button" class="pill" data-lang="en" data-ui="lang_en"></button>
+          </div>
+        </div>
+      </header>
+
+      <div class="letterhead__hero">
+        <svg class="cat cat--lg" viewBox="0 0 100 100" aria-hidden="true"><use href="#cat-head"/></svg>
+        <h1 id="intro-title" class="h1" data-ui="app_title"></h1>
+        <p class="muted" data-ui="app_subtitle"></p>
+        <p class="tagline" data-ui="clinic_tagline"></p>
+      </div>
+
+      <div class="prose" data-ui="intro_body"></div>
+
+      <div class="disclaimer" role="note" data-ui="disclaimer"></div>
+
+      <button type="button" id="start-btn" class="btn btn--primary btn--block-mobile" data-ui="start_button"></button>
+
+      <footer class="footer" data-ui="footer_note"></footer>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- VIEW 2 — QUIZ                                                  -->
+    <!-- ============================================================= -->
+    <section id="view-quiz" class="view card" hidden aria-labelledby="quiz-question">
+      <div class="quiz__progress">
+        <span id="progress-text" class="label" aria-live="polite"></span>
+        <div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="progress-fill" class="progressbar__fill"></div>
+        </div>
+      </div>
+
+      <h2 id="quiz-question" class="h2"></h2>
+
+      <div id="options" class="options" role="radiogroup" aria-labelledby="quiz-question"></div>
+
+      <div class="quiz__nav">
+        <button type="button" id="back-btn" class="btn btn--ghost" data-ui="back_button"></button>
+        <button type="button" id="next-btn" class="btn btn--primary" disabled></button>
+      </div>
+    </section>
+
+    <!-- ============================================================= -->
+    <!-- VIEW 3 — RESULT (diagnosis sheet)                              -->
+    <!-- ============================================================= -->
+    <section id="view-result" class="view card sheet" hidden aria-labelledby="result-name">
+      <div class="sheet__perf"></div>
+
+      <!-- Fault-code stamp -->
+      <div class="stamp">
+        <span class="stamp__label label" data-ui="label_code"></span>
+        <span id="result-code" class="stamp__code"></span>
+      </div>
+
+      <p class="result-heading label" data-ui="result_heading"></p>
+      <h1 id="result-name" class="h1"></h1>
+      <p id="result-summary" class="muted result-summary"></p>
+
+      <!-- Symptoms -->
+      <div class="row">
+        <p class="label" data-ui="label_symptoms"></p>
+        <ul id="result-symptoms" class="bullets"></ul>
+      </div>
+
+      <!-- Hidden strength -->
+      <div class="row">
+        <p class="label" data-ui="label_hidden_strength"></p>
+        <p id="result-strength" class="body"></p>
+      </div>
+
+      <!-- Main risk -->
+      <div class="row">
+        <p class="label label--risk" data-ui="label_main_risk"></p>
+        <p id="result-risk" class="body"></p>
+      </div>
+
+      <!-- Common excuses -->
+      <div class="row">
+        <p class="label" data-ui="label_excuses"></p>
+        <ul id="result-excuses" class="quotes"></ul>
+      </div>
+
+      <!-- Workaround -->
+      <div class="row">
+        <p class="label" data-ui="label_workaround"></p>
+        <p id="result-workaround" class="workaround"></p>
+      </div>
+
+      <!-- Compatibility -->
+      <div class="row">
+        <p class="label" data-ui="label_compatibility"></p>
+        <div class="chips">
+          <span class="chip chip--pair">
+            <span class="chip__k" data-ui="label_pairs_with"></span>
+            <span id="result-pairs" class="chip__v"></span>
+          </span>
+          <span class="chip chip--clash">
+            <span class="chip__k" data-ui="label_clashes_with"></span>
+            <span id="result-clashes" class="chip__v"></span>
+          </span>
+        </div>
+        <p id="result-compat-note" class="body muted"></p>
+      </div>
+
+      <!-- Examiner callout -->
+      <div class="examiner">
+        <svg class="cat cat--sm" viewBox="0 0 100 100" aria-hidden="true"><use href="#cat-head"/></svg>
+        <div class="examiner__body">
+          <p class="label" data-ui="label_examiner"></p>
+          <p id="result-examiner" class="examiner__comment"></p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button type="button" id="copy-btn" class="btn btn--primary" data-ui="copy_button"></button>
+        <button type="button" id="restart-btn" class="btn btn--ghost" data-ui="restart_button"></button>
+      </div>
+    </section>
+
+    <!-- Defensive fallback if CLINIC_DATA is missing -->
+    <section id="view-error" class="view card" hidden>
+      <h1 class="h1">⚠︎</h1>
+      <p class="body" id="error-msg"></p>
+    </section>
+
+  </main>
+
+  <!-- Copy toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+</body>
+</html>

@@ -1,0 +1,361 @@
+questions:
+  - id: q01
+    dimension: schedule
+    text:
+      zh-Hant: 你的一天剛開始就找不到鑰匙。臨床觀察：你會？
+      en: "Your day begins with missing keys. Clinical observation: you will:"
+    options:
+      - id: a
+        trait: TK
+        weight: 2
+        text:
+          zh-Hant: 重走動線，像破案但嫌犯是自己。
+          en: Reconstruct the route like a detective whose suspect is yourself.
+      - id: b
+        trait: TK
+        weight: 1
+        text:
+          zh-Hant: 先列三個可能地點，並對第四個感到不安。
+          en: List three possible locations and feel uneasy about the fourth.
+      - id: c
+        trait: FF
+        weight: 1
+        text:
+          zh-Hant: 立刻出門，交給宇宙與備用方案。
+          en: Leave anyway; let the universe and backup plans fight.
+      - id: d
+        trait: FF
+        weight: 2
+        text:
+          zh-Hant: 坐下來喝水，等鑰匙自己羞愧現身。
+          en: Sit, drink water, wait for the keys to feel guilty.
+  - id: q02
+    dimension: schedule
+    text:
+      zh-Hant: 朋友臨時改餐廳，你的內建系統顯示？
+      en: "A friend changes restaurants last minute. Your internal system displays:"
+    options:
+      - id: a
+        trait: TK
+        weight: 2
+        text:
+          zh-Hant: 請提供地址、菜單、交通資訊與改變理由。
+          en: Please provide address, menu, transit details, and reason for change.
+      - id: b
+        trait: TK
+        weight: 1
+        text:
+          zh-Hant: 可以，但我要把原本的心理路線收回抽屜。
+          en: Fine, but I must file away the route I had emotionally prepared.
+      - id: c
+        trait: FF
+        weight: 1
+        text:
+          zh-Hant: 新地圖，新命運。
+          en: New map, new destiny.
+      - id: d
+        trait: FF
+        weight: 2
+        text:
+          zh-Hant: 我本來就沒有真的準備好出門。
+          en: I was never fully prepared to leave anyway.
+  - id: q03
+    dimension: schedule
+    text:
+      zh-Hant: 你有一整天空白時間，診斷所預測你會？
+      en: "You have a completely free day. The clinic predicts you will:"
+    options:
+      - id: a
+        trait: TK
+        weight: 2
+        text:
+          zh-Hant: 安排行程到剛好不像休假。
+          en: Schedule it until it barely resembles rest.
+      - id: b
+        trait: TK
+        weight: 1
+        text:
+          zh-Hant: 先規劃，再假裝自己仍然很隨性。
+          en: Plan first, then pretend you are still spontaneous.
+      - id: c
+        trait: FF
+        weight: 1
+        text:
+          zh-Hant: 臨時出門，讓街道替你安排性格。
+          en: Go out spontaneously and let the streets assign your personality.
+      - id: d
+        trait: FF
+        weight: 2
+        text:
+          zh-Hant: 躺著充電，但充電孔疑似接觸不良。
+          en: Lie down to recharge, though the port seems faulty.
+  - id: q04
+    dimension: social
+    text:
+      zh-Hant: 面對一封措辭過度禮貌的訊息，你會？
+      en: "Faced with an overly polite message, you:"
+    options:
+      - id: a
+        trait: RD
+        weight: 2
+        text:
+          zh-Hant: 放著，讓訊息在心裡發酵成家具。
+          en: Leave it until it ferments into furniture inside your mind.
+      - id: b
+        trait: RD
+        weight: 1
+        text:
+          zh-Hant: 草擬回覆，然後把草稿當作已處理。
+          en: Draft a reply and treat the draft as completion.
+      - id: c
+        trait: SB
+        weight: 1
+        text:
+          zh-Hant: 截圖問朋友：「這是什麼意思？」
+          en: Screenshot it to friends, asking, "What does this mean?"
+      - id: d
+        trait: SB
+        weight: 2
+        text:
+          zh-Hant: 直接回覆，並附帶三個不必要的情緒註解。
+          en: Reply directly with three unnecessary emotional footnotes.
+  - id: q05
+    dimension: social
+    text:
+      zh-Hant: 有人稱讚你「很有自己的風格」，你聽成？
+      en: 'Someone says you "have your own style." You hear:'
+    options:
+      - id: a
+        trait: RD
+        weight: 2
+        text:
+          zh-Hant: 這句話需要語境、可信度與後續沉默評估。
+          en: This requires context, credibility, and post-silence assessment.
+      - id: b
+        trait: RD
+        weight: 1
+        text:
+          zh-Hant: 先不要追問，保留一點生存空間。
+          en: Do not investigate; preserve survival space.
+      - id: c
+        trait: SB
+        weight: 1
+        text:
+          zh-Hant: 他們喜歡我嗎？還是在禮貌包裝？
+          en: Do they like me, or is this polite packaging?
+      - id: d
+        trait: SB
+        weight: 2
+        text:
+          zh-Hant: 我是稀有品種，合理。我要通知兩個人。
+          en: I am a rare specimen. Reasonable. I must notify two people.
+  - id: q06
+    dimension: social
+    text:
+      zh-Hant: 群組開始討論要去哪裡玩，你通常是？
+      en: "When a group chat starts planning an outing, you are:"
+    options:
+      - id: a
+        trait: RD
+        weight: 2
+        text:
+          zh-Hant: 回「都可」，但內心其實有一座法庭。
+          en: Say "anything," while hosting a courtroom inside.
+      - id: b
+        trait: RD
+        weight: 1
+        text:
+          zh-Hant: 看完所有訊息，先不留下指紋。
+          en: Read everything and leave no fingerprints yet.
+      - id: c
+        trait: SB
+        weight: 1
+        text:
+          zh-Hant: 協調每個人的意見，最後忘了自己的。
+          en: Coordinate everyone's preferences and forget your own.
+      - id: d
+        trait: SB
+        weight: 2
+        text:
+          zh-Hant: 丟三個選項、兩張圖、一句「我都可以」。
+          en: Drop three options, two images, and one "I'm fine with anything."
+  - id: q07
+    dimension: crisis
+    text:
+      zh-Hant: 當計畫出現小錯誤，你的第一反應是？
+      en: "When a plan develops a small error, your first reaction is:"
+    options:
+      - id: a
+        trait: DM
+        weight: 2
+        text:
+          zh-Hant: 找出錯誤來源，順便審判過去的自己。
+          en: Find the source and quietly prosecute past-you.
+      - id: b
+        trait: DM
+        weight: 1
+        text:
+          zh-Hant: 先修最小的洞，假裝船還很體面。
+          en: Patch the smallest hole first and pretend the boat remains dignified.
+      - id: c
+        trait: AL
+        weight: 1
+        text:
+          zh-Hant: 看大家表情決定要不要緊張。
+          en: Check everyone's face before choosing a panic level.
+      - id: d
+        trait: AL
+        weight: 2
+        text:
+          zh-Hant: 太好了，劇情開始了。請所有人注意。
+          en: Excellent, the plot has begun. Everyone please observe.
+  - id: q08
+    dimension: crisis
+    text:
+      zh-Hant: 你在便利商店排隊，前面的人很慢。你會？
+      en: "You are in a convenience-store line and the person ahead is slow. You:"
+    options:
+      - id: a
+        trait: DM
+        weight: 2
+        text:
+          zh-Hant: 計算每條隊伍流速，像在做小型交通研究。
+          en: Calculate line speed like a tiny traffic study.
+      - id: b
+        trait: DM
+        weight: 1
+        text:
+          zh-Hant: 換隊，賭上尊嚴與判斷力。
+          en: Switch lines, wagering dignity and judgment.
+      - id: c
+        trait: AL
+        weight: 1
+        text:
+          zh-Hant: 與旁人交換無聲眼神，建立短暫同盟。
+          en: Exchange silent looks with others; form a temporary alliance.
+      - id: d
+        trait: AL
+        weight: 2
+        text:
+          zh-Hant: 接受命運，並向空氣發出正式不滿。
+          en: Accept fate and issue a formal complaint to the air.
+  - id: q09
+    dimension: crisis
+    text:
+      zh-Hant: 你發現自己講錯一個小細節，會？
+      en: "You realize you said one tiny detail wrong. You:"
+    options:
+      - id: a
+        trait: DM
+        weight: 2
+        text:
+          zh-Hant: 立刻更正，並附上小型道歉報告。
+          en: Correct it immediately with a small apology report.
+      - id: b
+        trait: DM
+        weight: 1
+        text:
+          zh-Hant: 看對方有沒有發現，再決定修補方式。
+          en: See if they noticed, then choose the repair method.
+      - id: c
+        trait: AL
+        weight: 1
+        text:
+          zh-Hant: 三天後突然想起，安靜地被自己審問。
+          en: Remember three days later and silently interrogate yourself.
+      - id: d
+        trait: AL
+        weight: 2
+        text:
+          zh-Hant: 繼續講，讓自信替事實補妝，事後再驚慌。
+          en: Continue; let confidence touch up the facts, panic afterward.
+  - id: q10
+    dimension: stimulation
+    text:
+      zh-Hant: 你買了一個完全不需要的小東西，原因是？
+      en: "You bought a completely unnecessary object because:"
+    options:
+      - id: a
+        trait: RC
+        weight: 2
+        text:
+          zh-Hant: 它可以讓我的固定流程更像固定流程。
+          en: It makes my fixed routine feel more officially fixed.
+      - id: b
+        trait: RC
+        weight: 1
+        text:
+          zh-Hant: 它打折，而且我已合理化到第三層。
+          en: It was on sale, and I reached level-three justification.
+      - id: c
+        trait: NV
+        weight: 1
+        text:
+          zh-Hant: 我需要一個新的物體來象徵重新做人。
+          en: I needed a new object to symbolize becoming functional.
+      - id: d
+        trait: NV
+        weight: 2
+        text:
+          zh-Hant: 它在召喚我，我只是尊重召喚。
+          en: It called to me; I respect calls.
+  - id: q11
+    dimension: stimulation
+    text:
+      zh-Hant: 你打開冰箱但忘記要拿什麼。下一步？
+      en: You open the fridge and forget why. Next step?
+    options:
+      - id: a
+        trait: RC
+        weight: 2
+        text:
+          zh-Hant: 回到原點重啟大腦流程。
+          en: Return to the starting point and reboot the brain flow.
+      - id: b
+        trait: RC
+        weight: 1
+        text:
+          zh-Hant: 盯著冰箱，等待記憶依照規定回來。
+          en: Stare into the fridge and wait for memory to return according to policy.
+      - id: c
+        trait: NV
+        weight: 1
+        text:
+          zh-Hant: 拿一個不是目標的東西，保持行動感。
+          en: Take a non-target item to maintain momentum.
+      - id: d
+        trait: NV
+        weight: 2
+        text:
+          zh-Hant: 問冷空氣：「我們剛剛在找什麼？」
+          en: Ask the cold air, "What were we looking for?"
+  - id: q12
+    dimension: stimulation
+    text:
+      zh-Hant: 橘貓醫師問：「你最大的生活故障是？」你回答？
+      en: "Dr. Orange Cat asks, \"What is your main life malfunction?\" You answer:"
+    options:
+      - id: a
+        trait: RC
+        weight: 2
+        text:
+          zh-Hant: 想太多，但資料夾很整齊。
+          en: I overthink, but the folders are organized.
+      - id: b
+        trait: RC
+        weight: 1
+        text:
+          zh-Hant: 太會延後，已和明天簽長約。
+          en: I postpone so well I have a long-term contract with tomorrow.
+      - id: c
+        trait: NV
+        weight: 1
+        text:
+          zh-Hant: 太在意新鮮感，像人形重新整理按鈕。
+          en: I chase novelty like a human refresh button.
+      - id: d
+        trait: NV
+        weight: 2
+        text:
+          zh-Hant: 衝太快，但至少很有畫面。
+          en: I rush too fast, but at least it is cinematic.

@@ -1,0 +1,264 @@
+- id: q1
+  axis: engine
+  text:
+    zh: "報告/表單下週才要交，現在的你？"
+    en: "A form is due next week. Right now, you are…"
+  options:
+    - text:
+        zh: "先存進「之後再說」資料夾，那裡已經住了很多兄弟。"
+        en: "Filing it under \"later,\" which is already a crowded neighborhood."
+      score: { T: 2 }
+    - text:
+        zh: "加進待辦清單，這樣就有在處理的感覺了。"
+        en: "Adding it to a to-do list, which feels almost like doing it."
+      score: { T: 1 }
+    - text:
+        zh: "等死線逼近那股神聖的恐懼降臨，我才會真正啟動。"
+        en: "Waiting for the sacred dread of the deadline to switch me on."
+      score: { B: 2 }
+    - text:
+        zh: "看一眼，記住它存在，然後關掉視窗。"
+        en: "Glancing at it, noting it exists, then closing the tab."
+      score: { B: 1 }
+- id: q2
+  axis: battery
+  text:
+    zh: "群組丟出「今晚有人要來嗎？」，你？"
+    en: "The group chat asks, \"anyone free tonight?\" You…"
+  options:
+    - text:
+        zh: "「好啊我來！」打完才想起這週已經滿到不行。"
+        en: "\"Yes I'm in!\" — typed before remembering this week is already full."
+      score: { M: 2 }
+    - text:
+        zh: "已讀，心裡默默計算回家躺平的剩餘額度。"
+        en: "Read it, quietly calculating my remaining lie-on-the-floor budget."
+      score: { C: 1 }
+    - text:
+        zh: "直接已讀不回，這就是我的回覆。"
+        en: "Leaving it on read — that silence is my RSVP."
+      score: { C: 2 }
+    - text:
+        zh: "先說「再看看」，但其實八成會去。"
+        en: "Saying \"we'll see,\" while knowing I'll probably show up."
+      score: { M: 1 }
+- id: q3
+  axis: navigation
+  text:
+    zh: "一群人站在路口問「吃什麼？」，你的角色是？"
+    en: "A group stalls at a corner asking \"where do we eat?\" Your role is…"
+  options:
+    - text:
+        zh: "打開三個 app 比評分、比距離、比照片，大家慢慢餓死。"
+        en: "Opening three apps to compare ratings while everyone slowly starves."
+      score: { A: 2 }
+    - text:
+        zh: "「都可以欸」——但其實我有意見，只是懶得查。"
+        en: "\"Anything's fine\" — I have opinions, just not the energy to research."
+      score: { R: 1 }
+    - text:
+        zh: "隨便指一家，走錯了再說，反正會吃到東西。"
+        en: "Pointing at a place; if it's wrong we'll figure it out, we'll eat something."
+      score: { R: 2 }
+    - text:
+        zh: "先問三個人的忌口、預算、心情，再開始煩惱。"
+        en: "Surveying everyone's diet, budget, and mood before I even start worrying."
+      score: { A: 1 }
+- id: q4
+  axis: containment
+  text:
+    zh: "朋友臨時說「計畫改了，改去別的地方」，你內心？"
+    en: "A friend says \"plan changed, we're going somewhere else.\" Inside, you…"
+  options:
+    - text:
+        zh: "表面冷靜，腦內已經重新排好整天的時間表三次。"
+        en: "Calm outside, while my brain reschedules the entire day three times."
+      score: { K: 2 }
+    - text:
+        zh: "「喔好」——反正我本來也沒記住原本的計畫。"
+        en: "\"Oh okay\" — I hadn't really memorized the original plan anyway."
+      score: { S: 2 }
+    - text:
+        zh: "嘴上說沒差，但默默確認一下有沒有人改了訊息。"
+        en: "Saying it's fine, while quietly double-checking who moved what."
+      score: { K: 1 }
+    - text:
+        zh: "跟著走就好，反正每天本來就是隨風飄。"
+        en: "Just drifting along; most days are improvised anyway."
+      score: { S: 1 }
+- id: q5
+  axis: engine
+  text:
+    zh: "那個「我一直想開始」的計畫，目前進度？"
+    en: "That project you've \"been meaning to start\" — current status?"
+  options:
+    - text:
+        zh: "已經買好相關裝備，光是擁有它們就很有成就感。"
+        en: "I bought the gear; owning it feels like progress already."
+      score: { T: 1 }
+    - text:
+        zh: "等一個「狀態剛剛好」的完美早晨，至今尚未出現。"
+        en: "Waiting for the perfect morning when conditions align. Still waiting."
+      score: { T: 2 }
+    - text:
+        zh: "還沒開始，但只要有人設個死線，我立刻全速衝刺。"
+        en: "Not started — but give me a deadline and I'll sprint at full speed."
+      score: { B: 2 }
+    - text:
+        zh: "每次都是「等忙完這陣子」，而這陣子永遠在續約。"
+        en: "It's always \"after this busy stretch,\" and the stretch keeps renewing."
+      score: { B: 1 }
+- id: q6
+  axis: navigation
+  text:
+    zh: "要買一個沒用過的小東西，你的流程是？"
+    en: "Buying some small thing you've never owned. Your process is…"
+  options:
+    - text:
+        zh: "看完 47 篇開箱、比價三天，最後忘記自己要買什麼。"
+        en: "47 reviews and three days of price-checks later, I forget what I needed."
+      score: { A: 2 }
+    - text:
+        zh: "看哪個順眼就買，壞了再說，人生哪有那麼多功課。"
+        en: "I buy whatever looks fine; if it breaks, we'll deal with it then."
+      score: { R: 2 }
+    - text:
+        zh: "大致掃一眼評分，差不多就下單，沒空研究到底。"
+        en: "A quick glance at the stars, then checkout — no deep dive today."
+      score: { R: 1 }
+    - text:
+        zh: "先列好一個比較表，雖然欄位永遠填不完。"
+        en: "I make a comparison table, though the columns are never finished."
+      score: { A: 1 }
+- id: q7
+  axis: containment
+  text:
+    zh: "此刻你的房間/桌面，最誠實的描述是？"
+    en: "The most honest description of your room/desk right now is…"
+  options:
+    - text:
+        zh: "「我有自己的系統」，但只有我（有時候）找得到東西。"
+        en: "\"I have a system\" — findable only by me, and only sometimes."
+      score: { S: 2 }
+    - text:
+        zh: "東西都有固定位置，移錯一格我會渾身不對勁。"
+        en: "Everything has a fixed spot; one item out of place feels physically wrong."
+      score: { K: 2 }
+    - text:
+        zh: "表面看起來還行，抽屜千萬不要打開。"
+        en: "Looks okay on the surface; do not, under any circumstances, open the drawer."
+      score: { S: 1 }
+    - text:
+        zh: "大致整齊，但我偷偷貼了標籤，免得有人亂放。"
+        en: "Mostly tidy, with secret labels so nobody dares rearrange it."
+      score: { K: 1 }
+- id: q8
+  axis: battery
+  text:
+    zh: "連續社交一整週後的週末，你？"
+    en: "After a full week of socializing, your weekend is…"
+  options:
+    - text:
+        zh: "又答應了三個約，因為當下實在說不出「不行」。"
+        en: "Three more plans, because \"no\" wouldn't come out of my mouth."
+      score: { M: 2 }
+    - text:
+        zh: "提前把所有邀約婉拒，週末是我的閉關時段。"
+        en: "Pre-declining everything; the weekend is my sealed-cave era."
+      score: { C: 2 }
+    - text:
+        zh: "留一個小約會去，其他時間關機回血。"
+        en: "Keeping one small outing, powering down for the rest to recharge."
+      score: { C: 1 }
+    - text:
+        zh: "答應了，但到了現場才發現自己整個人已經沒電。"
+        en: "I said yes, then arrived and realized my battery hit zero."
+      score: { M: 1 }
+- id: q9
+  axis: engine
+  text:
+    zh: "工作/作業真正完成的那一刻，通常長什麼樣？"
+    en: "When the work actually gets done, it usually looks like…"
+  options:
+    - text:
+        zh: "截止前那一夜，腎上腺素與後悔同時爆發，效率驚人。"
+        en: "The night before — adrenaline and regret peak, output is incredible."
+      score: { B: 2 }
+    - text:
+        zh: "在最後一刻交出去，並對天發誓下次一定提早。"
+        en: "Submitting at the buzzer, swearing to start early next time."
+      score: { B: 1 }
+    - text:
+        zh: "其實還沒做完，我正在「準備要開始」的準備階段。"
+        en: "It isn't done; I'm in the preparing-to-prepare-to-start phase."
+      score: { T: 2 }
+    - text:
+        zh: "已經想好整套步驟，只差動手這個小細節。"
+        en: "I've planned every step; the only missing detail is doing it."
+      score: { T: 1 }
+- id: q10
+  axis: navigation
+  text:
+    zh: "後來發現自己的選擇選錯了，你的反應是？"
+    en: "You realize you picked wrong. Your reaction is…"
+  options:
+    - text:
+        zh: "馬上回頭翻查當初哪一篇評論騙了我，要追究到底。"
+        en: "Immediately re-reading which review lied to me; there will be accountability."
+      score: { A: 2 }
+    - text:
+        zh: "聳聳肩，「啊就這樣囉」，下一個。"
+        en: "A shrug, \"eh, it is what it is,\" next."
+      score: { R: 2 }
+    - text:
+        zh: "安慰自己「至少有試過」，然後完全不放在心上。"
+        en: "\"At least I tried,\" then I genuinely never think about it again."
+      score: { R: 1 }
+    - text:
+        zh: "認真檢討整個決策流程，列出下次的改進清單。"
+        en: "Conducting a full post-mortem with an improvement list for next time."
+      score: { A: 1 }
+- id: q11
+  axis: battery
+  text:
+    zh: "平日傍晚，朋友突然敲「現在出來一下？」，你？"
+    en: "A weekday evening, a friend pings \"come out for a bit?\" You…"
+  options:
+    - text:
+        zh: "「來啊！」立刻換衣服，明天的自己再去面對後果。"
+        en: "\"Coming!\" — already changing clothes, tomorrow-me can deal with it."
+      score: { M: 2 }
+    - text:
+        zh: "看著訊息，身體已經更深地陷進沙發裡。"
+        en: "Reading it as my body sinks one inch deeper into the couch."
+      score: { C: 2 }
+    - text:
+        zh: "「今天有點累欸」，雖然其實也沒做什麼。"
+        en: "\"Bit tired today,\" despite having done approximately nothing."
+      score: { C: 1 }
+    - text:
+        zh: "猶豫一下還是去了，反正拒絕別人比累更難受。"
+        en: "Hesitating, then going — saying no is heavier than being tired."
+      score: { M: 1 }
+- id: q12
+  axis: containment
+  text:
+    zh: "你用什麼方式記住「該做的事」？"
+    en: "How do you keep track of things you need to do?"
+  options:
+    - text:
+        zh: "全部記在腦袋裡，這套系統的唯一缺點是會當機。"
+        en: "All in my head — a system whose only flaw is that it crashes."
+      score: { S: 2 }
+    - text:
+        zh: "寫了清單，分三種顏色、兩個 app，還有備份的備份。"
+        en: "A list, in three colors, two apps, with a backup of the backup."
+      score: { K: 2 }
+    - text:
+        zh: "隨手寫在某張紙上，那張紙現在不知道在哪裡。"
+        en: "Jotted on some paper, the current location of which is unknown."
+      score: { S: 1 }
+    - text:
+        zh: "有一份主清單，每天早上重抄一次才安心。"
+        en: "One master list I rewrite each morning just to feel safe."
+      score: { K: 1 }

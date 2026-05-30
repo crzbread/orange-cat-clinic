@@ -1,0 +1,119 @@
+app_title:
+  zh: "橘貓人格診斷所"
+  en: "Orange Cat Personality Clinic"
+
+app_subtitle:
+  zh: "人生故障 16 型"
+  en: "16 Ways Your Life Stalls"
+
+clinic_tagline:
+  zh: "院長已就座。診斷將如實進行，無關安慰。"
+  en: "The Director is seated. Diagnosis will be honest, not comforting."
+
+intro_body:
+  zh: "本所共 12 題，請憑直覺作答，不要想太久——想太久本身就是一種症狀。完成後，橘貓醫師會給出你的故障型號。這不是醫療診斷，只是把你早就知道的事說出來。"
+  en: "Twelve questions. Answer on instinct; overthinking is itself a symptom. At the end, the Orange Cat Examiner issues your failure model. This is not a medical diagnosis—just your own behavior, read back to you."
+
+disclaimer:
+  zh: "本測驗純屬娛樂，並非任何醫療、心理或專業診斷。如有不適，請去躺平，而非看本所。"
+  en: "For entertainment only. Not a medical, psychological, or professional diagnosis. If you feel seen, that is unfortunately the intended effect."
+
+start_button:
+  zh: "開始診斷"
+  en: "Begin Diagnosis"
+
+lang_label:
+  zh: "語言"
+  en: "Language"
+
+lang_zh:
+  zh: "中文"
+  en: "中文"
+
+lang_en:
+  zh: "English"
+  en: "English"
+
+question_progress:
+  zh: "第 {n} 題，共 {total} 題"
+  en: "Question {n} of {total}"
+
+back_button:
+  zh: "上一題"
+  en: "Back"
+
+next_button:
+  zh: "下一題"
+  en: "Next"
+
+see_result_button:
+  zh: "查看診斷"
+  en: "See Diagnosis"
+
+result_heading:
+  zh: "診斷結果"
+  en: "Diagnosis"
+
+label_code:
+  zh: "故障型號"
+  en: "Model Code"
+
+label_summary:
+  zh: "一句話總結"
+  en: "In One Line"
+
+label_symptoms:
+  zh: "臨床症狀"
+  en: "Symptoms"
+
+label_hidden_strength:
+  zh: "隱藏優勢"
+  en: "Hidden Strength"
+
+label_main_risk:
+  zh: "主要風險"
+  en: "Main Risk"
+
+label_excuses:
+  zh: "常用藉口"
+  en: "Common Excuses"
+
+label_workaround:
+  zh: "可行的對策"
+  en: "Workaround"
+
+label_compatibility:
+  zh: "相容性"
+  en: "Compatibility"
+
+label_pairs_with:
+  zh: "速配型號"
+  en: "Pairs With"
+
+label_clashes_with:
+  zh: "相剋型號"
+  en: "Clashes With"
+
+label_examiner:
+  zh: "院長講評"
+  en: "Examiner's Note"
+
+copy_button:
+  zh: "複製結果"
+  en: "Copy Result"
+
+copied_toast:
+  zh: "已複製。拿去給懂你的人看吧。"
+  en: "Copied. Show it to someone who already knew."
+
+restart_button:
+  zh: "重新診斷"
+  en: "Restart"
+
+share_title:
+  zh: "我的橘貓人格診斷"
+  en: "My Orange Cat Clinic Diagnosis"
+
+footer_note:
+  zh: "橘貓人格診斷所　院長監製。本所不收掛號費，只收你的時間。"
+  en: "Orange Cat Personality Clinic, supervised by the Director. No fees—only your time."

@@ -1,0 +1,64 @@
+meta:
+  title:
+    zh: "橘貓人格診斷所"
+    en: "Orange Cat Personality Clinic"
+  subtitle:
+    zh: "人生故障 16 型"
+    en: "16 Ways Your Life Stalls"
+
+axes:
+  - id: engine
+    name:
+      zh: "引擎"
+      en: "Engine"
+    poles: [B, T]
+    poleNames:
+      B:
+        zh: "起火型"
+        en: "Blaze"
+      T:
+        zh: "待機型"
+        en: "Tomorrow"
+    default: T
+
+  - id: battery
+    name:
+      zh: "電量"
+      en: "Battery"
+    poles: [M, C]
+    poleNames:
+      M:
+        zh: "放電型"
+        en: "Magnet"
+      C:
+        zh: "省電型"
+        en: "Cave"
+    default: C
+
+  - id: navigation
+    name:
+      zh: "導航"
+      en: "Navigation"
+    poles: [A, R]
+    poleNames:
+      A:
+        zh: "演算型"
+        en: "Analyst"
+      R:
+        zh: "隨緣型"
+        en: "Roll"
+    default: A
+
+  - id: containment
+    name:
+      zh: "收納"
+      en: "Containment"
+    poles: [K, S]
+    poleNames:
+      K:
+        zh: "控場型"
+        en: "Keeper"
+      S:
+        zh: "漂流型"
+        en: "Spill"
+    default: S

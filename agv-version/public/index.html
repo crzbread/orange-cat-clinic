@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>橘貓人格診斷所：人生故障 16 型 | Orange Cat Personality Clinic</title>
+    <!-- Google Fonts: Outfit (modern sans-serif) & Noto Sans TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Premium background glowing mesh circles -->
+    <div class="bg-glow bg-glow-orange"></div>
+    <div class="bg-glow bg-glow-purple"></div>
+
+    <div class="app-layout">
+        <!-- Header: Language switcher -->
+        <header class="app-header">
+            <div class="logo-area">
+                <span class="orange-text">🐾</span> <span id="nav-clinic-name">Orange Cat Clinic</span>
+            </div>
+            <div class="lang-switch-wrapper" role="radiogroup" aria-label="Language selection">
+                <button id="lang-toggle-zh" class="lang-btn active" role="radio" aria-checked="true" onclick="changeLanguage('zh')">繁體中文</button>
+                <button id="lang-toggle-en" class="lang-btn" role="radio" aria-checked="false" onclick="changeLanguage('en')">English</button>
+            </div>
+        </header>
+
+        <!-- Main Glassmorphic Panel -->
+        <main class="app-main-panel">
+            
+            <!-- 1. LANDING SCREEN -->
+            <section id="landing-screen" class="screen-section active">
+                <div class="landing-content">
+                    <h1 id="landing-title" class="main-title">橘貓人格缺陷臨床診斷</h1>
+                    <p id="landing-subtitle" class="subtitle">由橘貓院長親自主持。我們不提供溫暖的心理諮商，只提供刻薄的實話。請準備好接受你的人格缺陷剖析。</p>
+                    
+                    <!-- Lead Diagnostician Card -->
+                    <div id="diagnostician-card" class="diagnostician-card">
+                        <div class="cat-avatar-wrapper">
+                            <!-- Premium minimalist Orange Cat SVG -->
+                            <svg class="cat-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="50" cy="50" r="45" fill="var(--slate-card)" stroke="var(--orange-primary)" stroke-width="2" />
+                                <!-- Ears -->
+                                <polygon points="25,35 15,10 40,25" fill="var(--orange-light)" />
+                                <polygon points="75,35 85,10 60,25" fill="var(--orange-light)" />
+                                <polygon points="28,32 20,15 37,24" fill="var(--orange-dark)" opacity="0.8" />
+                                <polygon points="72,32 80,15 63,24" fill="var(--orange-dark)" opacity="0.8" />
+                                <!-- Face and Head -->
+                                <ellipse cx="50" cy="55" rx="32" ry="25" fill="var(--orange-primary)" />
+                                <ellipse cx="50" cy="52" rx="28" ry="22" fill="var(--orange-light)" />
+                                <!-- Cheek fluff -->
+                                <path d="M 18,55 Q 12,55 18,62" stroke="var(--orange-primary)" stroke-width="3" fill="none" />
+                                <path d="M 82,55 Q 88,55 82,62" stroke="var(--orange-primary)" stroke-width="3" fill="none" />
+                                <!-- Eyes (half-closed, smug, judging) -->
+                                <ellipse cx="38" cy="46" rx="6" ry="2" fill="var(--bg-obsidian)" />
+                                <ellipse cx="62" cy="46" rx="6" ry="2" fill="var(--bg-obsidian)" />
+                                <path d="M 32,41 Q 38,43 44,41" stroke="var(--orange-dark)" stroke-width="2" fill="none" />
+                                <path d="M 56,41 Q 62,43 68,41" stroke="var(--orange-dark)" stroke-width="2" fill="none" />
+                                <!-- Cat snout & whiskers -->
+                                <ellipse cx="46" cy="54" rx="4" ry="3" fill="#ffffff" />
+                                <ellipse cx="54" cy="54" rx="4" ry="3" fill="#ffffff" />
+                                <polygon points="50,52 47,49 53,49" fill="#e57373" />
+                                <path d="M 50,52 L 50,56 Q 50,58 48,58" stroke="var(--bg-obsidian)" stroke-width="2" fill="none" />
+                                <path d="M 50,52 L 50,56 Q 50,58 52,58" stroke="var(--bg-obsidian)" stroke-width="2" fill="none" />
+                                <!-- Whiskers -->
+                                <line x1="25" y1="53" x2="10" y2="51" stroke="#e0e0e0" stroke-width="1.5" />
+                                <line x1="25" y1="57" x2="8" y2="57" stroke="#e0e0e0" stroke-width="1.5" />
+                                <line x1="25" y1="61" x2="11" y2="63" stroke="#e0e0e0" stroke-width="1.5" />
+                                <line x1="75" y1="53" x2="90" y2="51" stroke="#e0e0e0" stroke-width="1.5" />
+                                <line x1="75" y1="57" x2="92" y2="57" stroke="#e0e0e0" stroke-width="1.5" />
+                                <line x1="75" y1="61" x2="89" y2="63" stroke="#e0e0e0" stroke-width="1.5" />
+                                <!-- Stethoscope / Badge collar -->
+                                <rect x="42" y="72" width="16" height="5" rx="2" fill="var(--slate-border)" />
+                                <circle cx="50" cy="79" r="4" fill="var(--orange-accent)" />
+                            </svg>
+                        </div>
+                        <div class="diagnostician-info">
+                            <h3 id="diagnostician-title" class="diagnostician-title">診斷醫師：橘貓院長</h3>
+                            <p id="diagnostician-welcome" class="diagnostician-welcome">「愚蠢的人類，別指望我會像那些諮商師一樣摸摸你的頭。我這裡只有赤裸裸的故障剖析。如果你有勇氣面對自己爛透的性格，就點按鈕進來。」</p>
+                        </div>
+                    </div>
+
+                    <!-- Start Button Wrapper -->
+                    <div class="cta-wrapper">
+                        <button id="start-btn" class="btn btn-primary btn-glowing" onclick="startQuiz()">
+                            <span id="start-btn-text">開始診斷</span>
+                            <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. QUIZ SCREEN -->
+            <section id="quiz-screen" class="screen-section">
+                <!-- Progress Header -->
+                <div class="quiz-header">
+                    <div id="quiz-progress-text" class="progress-text">診斷進度: 1/12</div>
+                    <div id="quiz-progress-bar" class="progress-bar-container">
+                        <div id="quiz-progress-bar-fill" class="progress-bar-fill" style="width: 8.33%;"></div>
+                    </div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="question-container">
+                    <h2 id="quiz-question" class="question-text">如果你在公司發言被同事潑冷水，你的第一個內心反應是？</h2>
+                </div>
+
+                <!-- Answer Options (4 clickable glassmorphic cards) -->
+                <div id="quiz-options" class="options-grid">
+                    <button id="option-a" class="option-card" onclick="selectOption('a')">
+                        <span class="option-letter">A</span>
+                        <span class="option-content">這蠢貨懂什麼？我的天才想法是超越時代的。</span>
+                    </button>
+                    <button id="option-b" class="option-card" onclick="selectOption('b')">
+                        <span class="option-letter">B</span>
+                        <span class="option-content">果然我又說錯話了，我這輩子大概就是個徹頭徹尾的廢物。</span>
+                    </button>
+                    <button id="option-c" class="option-card" onclick="selectOption('c')">
+                        <span class="option-letter">C</span>
+                        <span class="option-content">沒差啊，反正我只是來混口飯吃的，下班吃火鍋比較重要。</span>
+                    </button>
+                    <button id="option-d" class="option-card" onclick="selectOption('d')">
+                        <span class="option-letter">D</span>
+                        <span class="option-content">微笑附和，然後在心理小本本上寫下他的名字，密謀復仇。</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 3. LOADING (CALCULATING) SCREEN -->
+            <section id="loading-screen" class="screen-section">
+                <div class="loading-content">
+                    <!-- High-aesthetic CSS-animated paw print spinner -->
+                    <div class="loading-spinner-wrapper">
+                        <div class="spinner-ring"></div>
+                        <div class="paw-icon-container">
+                            <svg class="paw-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Main pad -->
+                                <path d="M 50,45 C 38,45 32,58 35,70 C 37,76 43,80 50,80 C 57,80 63,76 65,70 C 68,58 62,45 50,45 Z" fill="var(--orange-primary)" />
+                                <!-- Left toe -->
+                                <ellipse cx="23" cy="46" rx="8" ry="12" fill="var(--orange-light)" transform="rotate(-20, 23, 46)" />
+                                <!-- Center-left toe -->
+                                <ellipse cx="39" cy="28" rx="9" ry="13" fill="var(--orange-accent)" transform="rotate(-5, 39, 28)" />
+                                <!-- Center-right toe -->
+                                <ellipse cx="61" cy="28" rx="9" ry="13" fill="var(--orange-accent)" transform="rotate(5, 61, 28)" />
+                                <!-- Right toe -->
+                                <ellipse cx="77" cy="46" rx="8" ry="12" fill="var(--orange-light)" transform="rotate(20, 77, 46)" />
+                            </svg>
+                        </div>
+                    </div>
+                    
+                    <h2 id="loading-heading" class="loading-title">正在對你的大腦缺陷進行掃描...</h2>
+                    <p id="loading-text" class="loading-substep">院長正在分析你的駝背弧度...</p>
+                </div>
+            </section>
+
+            <!-- 4. RESULT SCREEN -->
+            <section id="result-screen" class="screen-section">
+                <!-- Result Header Area -->
+                <div class="result-header">
+                    <div class="code-badge">
+                        <span id="result-code">HPSI</span>
+                    </div>
+                    <h2 id="result-name" class="result-title">頑固的罐罐監視狂 / The Stubborn Treat Guardian</h2>
+                </div>
+
+                <!-- Result Main Body Grid Layout -->
+                <div class="result-grid">
+                    
+                    <!-- Left main card: Clinical overview and symptoms -->
+                    <div class="result-col-main">
+                        <!-- Summary -->
+                        <div class="result-card glass-panel">
+                            <div class="card-icon">📖</div>
+                            <div class="card-body">
+                                <p id="result-summary" class="summary-text">你的大腦在遇到問題時，會自動切換為「都是別人的錯」模式...</p>
+                            </div>
+                        </div>
+
+                        <!-- Symptoms -->
+                        <div class="result-card glass-panel">
+                            <div class="card-header-area">
+                                <span class="card-icon">⚠️</span>
+                                <h4 id="symptoms-label" class="card-title">主要症狀</h4>
+                            </div>
+                            <div class="card-body">
+                                <ul id="result-symptoms" class="symptoms-list">
+                                    <li>只要貓碗空了，就認為全世界都在密謀虐待你</li>
+                                    <li>每天花 12 小時盯著同一件事，但什麼都不做</li>
+                                    <li>遇到批評就發出嘶嘶聲，並指責對方不夠包容</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Excuses -->
+                        <div class="result-card glass-panel">
+                            <div class="card-header-area">
+                                <span class="card-icon">💬</span>
+                                <h4 id="excuses-label" class="card-title">常見藉口</h4>
+                            </div>
+                            <div class="card-body">
+                                <blockquote id="result-excuses" class="quote-text">「我不是在發呆，我是在進行深度戰略思考。」</blockquote>
+                            </div>
+                        </div>
+
+                        <!-- Workaround -->
+                        <div class="result-card glass-panel border-accent-orange">
+                            <div class="card-header-area">
+                                <span class="card-icon">🔧</span>
+                                <h4 id="workaround-label" class="card-title">故障解決指南</h4>
+                            </div>
+                            <div class="card-body">
+                                <p id="result-workaround" class="workaround-text">試著每天對人類微笑一次，即使你覺得他們都是傻瓜。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right side card: Cat's remark and secondary metrics -->
+                    <div class="result-col-side">
+                        <!-- Cat's speech bubble/comment -->
+                        <div class="result-card cat-comment-card">
+                            <div class="cat-avatar-mini">
+                                <!-- Minimalist mini cat SVG -->
+                                <svg class="cat-svg-mini" viewBox="0 0 100 100">
+                                    <circle cx="50" cy="50" r="45" fill="var(--orange-primary)" />
+                                    <!-- Smug eyes -->
+                                    <ellipse cx="35" cy="45" rx="5" ry="1.5" fill="#000" />
+                                    <ellipse cx="65" cy="45" rx="5" ry="1.5" fill="#000" />
+                                    <!-- Pink nose -->
+                                    <polygon points="50,54 47,50 53,50" fill="#e57373" />
+                                    <path d="M 50,54 Q 50,60 47,60 M 50,54 Q 50,60 53,60" stroke="#000" stroke-width="2" fill="none" />
+                                </svg>
+                            </div>
+                            <div class="comment-bubble">
+                                <h4 id="cat-remark-label" class="comment-title">院長叮嚀</h4>
+                                <p id="result-comment" class="comment-text">「喵。你的防禦心比我護食的時候還重。回去多吃點，少想點。」</p>
+                            </div>
+                        </div>
+
+                        <!-- Hidden Strength -->
+                        <div class="result-card glass-panel">
+                            <div class="card-header-area">
+                                <span class="card-icon">✨</span>
+                                <h4 id="strength-label" class="card-title">隱藏優勢</h4>
+                            </div>
+                            <div class="card-body">
+                                <p id="result-strength" class="strength-text">具有極強的生存直覺，能在一瞬間找到最舒服的地方躺下。</p>
+                            </div>
+                        </div>
+
+                        <!-- Main Risk -->
+                        <div class="result-card glass-panel">
+                            <div class="card-header-area">
+                                <span class="card-icon">🔥</span>
+                                <h4 id="risk-label" class="card-title">致命風險</h4>
+                            </div>
+                            <div class="card-body">
+                                <p id="result-risk" class="risk-text">由於極度不信任人類，可能會在無意中把所有對你好的人都推開。</p>
+                            </div>
+                        </div>
+
+                        <!-- Compatibility -->
+                        <div class="result-card glass-panel">
+                            <div class="card-header-area">
+                                <span class="card-icon">🤝</span>
+                                <h4 id="compatibility-label" class="card-title">系統相容類型</h4>
+                            </div>
+                            <div class="card-body">
+                                <div id="result-compatibility" class="compatibility-badge">LADE (溫順的罐頭開罐器)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Footer CTAs -->
+                <div class="result-footer-ctas">
+                    <button id="copy-btn" class="btn btn-secondary btn-glowing-secondary" onclick="copyResult()">
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        <span id="copy-btn-text">複製診斷報告</span>
+                    </button>
+                    <button id="restart-btn" class="btn btn-primary btn-glowing" onclick="restartTest()">
+                        <svg class="btn-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+                        <span id="restart-btn-text">重新診斷</span>
+                    </button>
+                </div>
+            </section>
+
+        </main>
+        
+        <!-- Subtle disclaimer footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 Orange Cat Personality Clinic. All diagnostics are 100% subjective and feline-opinionated.</p>
+        </footer>
+    </div>
+
+    <!-- Toast Success Notification -->
+    <div id="toast-notification" class="toast-notification">
+        <span class="toast-icon">🐈</span>
+        <span id="toast-message" class="toast-msg">複製成功！去發給你的倒楣朋友看吧。</span>
+    </div>
+
+    <!-- Load data first, then SPA logic -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

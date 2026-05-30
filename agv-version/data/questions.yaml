@@ -1,0 +1,407 @@
+- id: 1
+  text:
+    zh: "當早上的鬧鐘響起時，你的第一直覺是？"
+    en: "When your morning alarm rings, what is your immediate instinct?"
+  options:
+    a:
+      text:
+        zh: "立刻彈射起床並關掉它，心跳瞬間飆到120，開始焦慮今天沒做完的待辦清單。"
+        en: "Launch out of bed instantly and kill it, heart rate spiking to 120, already stress-looping today's to-do list."
+      scores:
+        H: 2
+        S: 1
+    b:
+      text:
+        zh: "大聲慘叫一聲，把鬧鐘丟到牆角，並立刻發一條限時動態抱怨世界為什麼要運作。"
+        en: "Scream out loud, chuck the phone across the room, and immediately post a story complaining about why the universe exists."
+      scores:
+        H: 1
+        E: 1
+    c:
+      text:
+        zh: "熟練地按掉貪睡鍵15次，安詳地接受自己今天一定會遲到的命運，進入夢鄉。"
+        en: "Snooze it 15 times with professional ease, peacefully accepting the fate of being late, and go back to sleep."
+      scores:
+        L: 2
+        D: 1
+    d:
+      text:
+        zh: "睜開眼睛瞪著天花板，在心中默默計算自己如果現在辭職可以活幾天。"
+        en: "Stare blankly at the ceiling for 45 minutes, calculating exactly how many days you can survive if you resign today."
+      scores:
+        L: 1
+        I: 1
+
+- id: 2
+  text:
+    zh: "吃完飯後，水槽裡疊了幾個髒碗盤，你會怎麼處理？"
+    en: "After eating, there are a few dirty dishes in the sink. What do you do?"
+  options:
+    a:
+      text:
+        zh: "立刻用極快且粗暴的速度洗乾淨，順便把水花濺得滿身都是，假裝自己非常有生產力。"
+        en: "Wash them immediately with hyperactive, aggressive speed, splashing water all over your shirt to feel productive."
+      scores:
+        H: 2
+        P: 1
+    b:
+      text:
+        zh: "對著室友或家人大聲抱怨誰洗的碗比較多，然後帶著有毒的完美主義把碗盤刷到發亮。"
+        en: "Complain loudly to your housemates about who washed more dishes, then scrub them to a toxic shine."
+      scores:
+        H: 1
+        E: 1
+    c:
+      text:
+        zh: "把水槽放滿水，宣稱這是『浸泡程序』，然後讓它們在水槽裡泡四天直到長出新物種。"
+        en: "Fill the sink with water, declare a 'soaking protocol', and leave them for 4 days until they sprout a new ecosystem."
+      scores:
+        L: 2
+        A: 1
+    d:
+      text:
+        zh: "假裝沒看見，直接去買免洗餐具，在內心默默譴責自己是個對社會毫無貢獻的廢物。"
+        en: "Pretend you didn't see them, buy paper plates to avoid the dish, and quietly feel like a parasite to society."
+      scores:
+        L: 1
+        I: 1
+
+- id: 3
+  text:
+    zh: "當你收到一條非緊急但需要動腦回覆的訊息時，你會？"
+    en: "When you receive a non-urgent message that requires some thought, what do you do?"
+  options:
+    a:
+      text:
+        zh: "在0.2秒內秒回，連續傳送5個訊息泡泡與3個驚嘆號，完全沒經過大腦思考。"
+        en: "Reply in 0.2 seconds with 5 consecutive text bubbles and 3 exclamation marks, bypassing brain processing entirely."
+      scores:
+        H: 2
+        E: 1
+    b:
+      text:
+        zh: "打了一大篇四段的長文，刪掉，重寫，最後覺得自己太囉嗦，只傳了一個讚的貼圖。"
+        en: "Type a detailed four-paragraph response, delete it all, rewrite it, and finally send just a thumbs-up emoji."
+      scores:
+        H: 1
+        S: 1
+    c:
+      text:
+        zh: "在腦海中已經完美回覆了，然後直接已讀，三週後才驚恐地發現自己根本沒傳出去。"
+        en: "Draft a flawless reply in your mind, close the app, and realize with horror three weeks later that you never sent it."
+      scores:
+        L: 2
+        I: 1
+    d:
+      text:
+        zh: "標記為未讀，隱藏通知，假裝自己從來沒有收到這條訊息，甚至考慮乾脆換個電話號碼。"
+        en: "Mark as unread, hide the notification, pretend you never saw it, and contemplate changing your phone number."
+      scores:
+        L: 1
+        A: 1
+
+- id: 4
+  text:
+    zh: "排隊買午餐時前面排了10個人，此時你的精神狀態是？"
+    en: "You are in a line of 10 people to order lunch. What is your mental state?"
+  options:
+    a:
+      text:
+        zh: "每10秒嘆氣一次，每隔2秒重新刷一次手機，心裡盤算著等等要如何把這失去的時間賺回來。"
+        en: "Sigh audibly every 10 seconds, refresh your phone every 2 seconds, and calculate how to make up for this lost time."
+      scores:
+        P: 2
+        H: 1
+    b:
+      text:
+        zh: "總覺得排在後面的人一直在打量你的站姿、你的髮型和穿搭，緊張到全身僵硬。"
+        en: "Convinced the person behind you is judging your posture, haircut, and shoes, freezing your body in pure panic."
+      scores:
+        P: 1
+        S: 1
+    c:
+      text:
+        zh: "啟動靈魂出竅模式，雙眼無神地盯著某個隨機的牆角，進入近乎圓寂的冥想狀態。"
+        en: "Activate full soul-exit mode, stare blankly at a random corner, and enter a meditative state close to nirvana."
+      scores:
+        A: 2
+        L: 1
+    d:
+      text:
+        zh: "無所謂，反正你的人生也是在排隊走向死亡，多等10分鐘跟少等10分鐘沒有任何區別。"
+        en: "Whatever. Your life is just a giant queue towards death anyway; 10 more minutes makes zero difference."
+      scores:
+        A: 1
+        D: 1
+
+- id: 5
+  text:
+    zh: "寫了兩小時的報告/程式碼因為軟體崩潰沒存檔直接消失，你會？"
+    en: "A report or code you worked on for two hours disappears because of a crash without auto-save. You:"
+  options:
+    a:
+      text:
+        zh: "瘋狂搥打鍵盤並狂按 Ctrl+Z（即使知道沒用），大聲問候軟體開發者的祖宗十八代。"
+        en: "Mash the keyboard and spam Ctrl+Z (knowing it won't work), cursing the software developer's ancestors out loud."
+      scores:
+        P: 2
+        E: 1
+    b:
+      text:
+        zh: "默默看著螢幕，眼眶泛紅，確信這就是宇宙在暗示你根本不適合這份工作，準備寫辭呈。"
+        en: "Stare at the screen, eyes welling up, fully convinced this is the universe telling you to resign from life."
+      scores:
+        P: 1
+        S: 1
+    c:
+      text:
+        zh: "立刻蓋上電腦，起身去泡杯咖啡或睡個午覺，假裝這兩小時根本沒發生過，實施被動逃避。"
+        en: "Close the laptop instantly, get up to make coffee or take a nap, and pretend those two hours never happened."
+      scores:
+        A: 2
+        I: 1
+    d:
+      text:
+        zh: "聳聳肩重新打開文件。『如果它命定該被留下，它就不會崩潰。』隨便打幾行字交差。"
+        en: "Shrug and reopen the file. 'If it was meant to be, it wouldn't have crashed.' Type a few sloppy lines and submit."
+      scores:
+        A: 1
+        D: 1
+
+- id: 6
+  text:
+    zh: "看著混亂到像核災現場的辦公桌/書桌，你的第一反應是？"
+    en: "Looking at your desk, which resembles a post-apocalyptic nuclear site, what do you do?"
+  options:
+    a:
+      text:
+        zh: "網購了5個高顏值的收納盒，把所有垃圾塞進去，並在心中自欺欺人地宣布『桌面重整成功』。"
+        en: "Order 5 premium organizer boxes online, stuff all the trash inside, and falsely declare 'desk makeover complete'."
+      scores:
+        P: 2
+        H: 1
+    b:
+      text:
+        zh: "向每個人抱怨你的桌子有多亂，做了一張精美的手帳規劃表準備週六整理，然後週六繼續躺屍。"
+        en: "Complain to everyone about how messy your desk is, design a beautiful cleanup schedule, and do absolutely nothing on Saturday."
+      scores:
+        P: 1
+        E: 1
+    c:
+      text:
+        zh: "冷靜地把外賣垃圾與雜物往旁邊推開10公分，清出一個剛好能容納滑鼠活動的區域繼續工作。"
+        en: "Calmly push the takeout boxes and trash 10cm to the side, creating just enough clearance for your mouse to move."
+      scores:
+        A: 2
+        L: 1
+    d:
+      text:
+        zh: "靜靜看著這片混亂，覺得這就是你混亂靈魂的延伸，決定與垃圾共生，達成心靈的和諧。"
+        en: "Stare at the mess, embrace it as an extension of your chaotic soul, and live in ecological harmony with the trash."
+      scores:
+        A: 1
+        I: 1
+
+- id: 7
+  text:
+    zh: "當你心情不好或感到挫折時，你會如何進行『購物療癒』？"
+    en: "When you feel down or frustrated, how do you perform 'retail therapy'?"
+  options:
+    a:
+      text:
+        zh: "買了一本厚重的自我啟發書和昂貴的健身房會員卡，試圖用消費來購買一個『更好的人生』。"
+        en: "Buy a thick self-help book and an expensive gym membership, trying to purchase a 'better version of yourself'."
+      scores:
+        S: 2
+        H: 1
+    b:
+      text:
+        zh: "花了3小時比價並研究一個價值100元的東西的負評，焦慮地覺得每一家都有陷阱，最後什麼都沒買。"
+        en: "Spend 3 hours reading negative reviews on a $5 item, paralyzed by the fear of getting ripped off, and buy nothing."
+      scores:
+        S: 1
+        P: 1
+    c:
+      text:
+        zh: "買下同一個款式、不同顏色的3件衣服，因為懶得做選擇，且覺得做決定是一件浪費生命的事。"
+        en: "Buy the same piece of clothing in 3 different colors because making a choice is a waste of your precious life-force."
+      scores:
+        D: 2
+        I: 1
+    d:
+      text:
+        zh: "把50個東西塞進購物車，然後直接關掉網頁。三個月後因為忘記而重複下單買了沒用的東西。"
+        en: "Add 50 items to your shopping cart and close the tab. Three months later, check out by accident and forget why you bought them."
+      scores:
+        D: 1
+        A: 1
+
+- id: 8
+  text:
+    zh: "下午三點你感到極度疲憊，此時你會如何應對？"
+    en: "It is 3 PM and you are absolutely exhausted. What is your strategy?"
+  options:
+    a:
+      text:
+        zh: "灌下雙倍濃縮咖啡，心跳加速、手抖、多言，逢人就說『我現在超亢奮！』但工作效率為零。"
+        en: "Gulp down a double espresso, get palpitations, start shaking, and tell everyone 'I AM SO BUZZED!' while doing zero work."
+      scores:
+        S: 2
+        E: 1
+    b:
+      text:
+        zh: "焦慮地思考如果現在喝咖啡會不會毀了今晚的睡眠，糾結了半小時後還是喝了，並開始為此內疚。"
+        en: "Agonize over whether a coffee now will ruin your sleep, obsess for 30 minutes, drink it anyway, and feel instant guilt."
+      scores:
+        S: 1
+        P: 1
+    c:
+      text:
+        zh: "像喝白開水一樣灌下大杯冰美式，身體完全免疫咖啡因，眼神空洞地繼續敲擊鍵盤。"
+        en: "Drink a giant iced Americano like plain water, completely immune to caffeine, staring blankly while clicking the mouse."
+      scores:
+        D: 2
+        A: 1
+    d:
+      text:
+        zh: "順從大自然的精神召喚，直接將頭貼在辦公桌上，心想『愛誰誰，被老闆開除我就去流浪』。"
+        en: "Submit to nature's call, bury your face directly on the desk, thinking: 'Whatever. If I get fired, I'll go homeless.'"
+      scores:
+        D: 1
+        I: 1
+
+- id: 9
+  text:
+    zh: "當你突然意識到自己已經駝背成一隻煮熟的蝦子時，你會？"
+    en: "When you suddenly realize you are slouching like a boiled shrimp, what do you do?"
+  options:
+    a:
+      text:
+        zh: "瞬間挺直脊椎，調整人體工學椅，拿出護腰墊，神經質地發誓從今天起要做一個體態完美的人。"
+        en: "Instantly straighten up, adjust your ergonomic chair, pull out the lumbar pad, and neurotically vow to be perfect."
+      scores:
+        S: 2
+        P: 1
+    b:
+      text:
+        zh: "深深嘆一口氣，開始在心中憂慮自己的脊椎已經不可逆地老化，焦慮地幻想自己老了以後坐輪椅的畫面。"
+        en: "Sigh deeply, worry that your spine is permanently degenerating, and anxiety-loop a future where you are in a wheelchair."
+      scores:
+        S: 1
+        I: 1
+    c:
+      text:
+        zh: "將自己整個人更深地折疊進椅子裡，享受骨骼徹底崩塌帶來的墮落快感。骨頭是什麼？能吃嗎？"
+        en: "Fold yourself even deeper into the chair, enjoying the degenerate pleasure of absolute skeletal collapse. Bones are overrated."
+      scores:
+        D: 2
+        L: 1
+    d:
+      text:
+        zh: "順著地心引力向下滑動，直到腦袋幾乎與桌面平行。靈魂已經解脫，肉體姿勢如何根本不重要。"
+        en: "Slide down until your chin is level with the desk. The soul has ascended; physical posture is irrelevant."
+      scores:
+        D: 1
+        A: 1
+
+- id: 10
+  text:
+    zh: "當你要跟朋友出門旅遊時，你在行程規劃中扮演什麼角色？"
+    en: "When planning a trip with friends, what role do you play?"
+  options:
+    a:
+      text:
+        zh: "製作一張精美、有顏色標記的Excel行程表，包含40個景點與備用方案，並強迫所有人閱讀。"
+        en: "Create a color-coded Excel spreadsheet with 40 attractions and contingency plans, forcing everyone to read it."
+      scores:
+        E: 2
+        H: 1
+    b:
+      text:
+        zh: "在群組狂傳50條訊息，轉發各種網美景點與美食影片，狂熱地炒熱氣氛，但完全不規劃細節。"
+        en: "Spam the group chat with 50 reels of food and scenic spots, hyping up the vibe while doing zero actual logistics."
+      scores:
+        E: 1
+        P: 1
+    c:
+      text:
+        zh: "默默下載好離線地圖與翻譯App，不發表任何意見。心中只求大家不要叫我做決定，我就是個隨行行李。"
+        en: "Quietly download offline maps and translation apps while remaining silent, praying no one asks you to make decisions."
+      scores:
+        I: 2
+        L: 1
+    d:
+      text:
+        zh: "出發前10分鐘才開始塞行李，只帶了兩件衣服和滿臉的生無可戀，對任何景點都毫無興趣。"
+        en: "Pack your bag 10 minutes before leaving, bringing only two shirts and a face of pure apathy, interested in nothing."
+      scores:
+        I: 1
+        A: 1
+
+- id: 11
+  text:
+    zh: "週五晚上，你對即將到來的週末有什麼打算？"
+    en: "It's Friday night. What are your plans for the weekend?"
+  options:
+    a:
+      text:
+        zh: "把日程排得比平日還滿：早午餐、看展、唱歌、喝酒聚會，並隨時準備在社交軟體上打卡刷存在感。"
+        en: "Pack your schedule tighter than a weekday: brunch, exhibition, karaoke, drinks, ready to post updates to validate your existence."
+      scores:
+        E: 2
+        S: 1
+    b:
+      text:
+        zh: "瘋狂私訊朋友抱怨自己週末很無聊，主動發起聚會，但當大家答應後，你又開始後悔自己為什麼要找事做。"
+        en: "Spam friends complaining about being bored, initiate a gathering, and immediately regret it the moment they agree."
+      scores:
+        E: 1
+        H: 1
+    c:
+      text:
+        zh: "拒絕所有聚會邀請，關閉所有通知，窩在床上把同一部看過8遍的電視劇再看一遍，拒絕與人類接觸。"
+        en: "Reject all invitations, turn off notifications, and rewatch the same TV show for the 9th time under your blanket."
+      scores:
+        I: 2
+        L: 1
+    d:
+      text:
+        zh: "躺在床上滑手機滑到深夜，想著自己應該做點有意義的事，但最終只是把時間浪費在無意義的虛無中。"
+        en: "Lie in bed scrolling social media till 3 AM, thinking you should do something meaningful, yet wasting the weekend in void."
+      scores:
+        I: 1
+        D: 1
+
+- id: 12
+  text:
+    zh: "在一個有許多半熟不熟的人的派對或聚會上，你會？"
+    en: "At a party or social gathering filled with semi-strangers, you:"
+  options:
+    a:
+      text:
+        zh: "拼命講笑話熱場，甚至分享自己極度隱私的糗事，回家後在床上翻來覆去為自己的多言感到羞恥。"
+        en: "Joke desperately to break the ice, overshare a deeply personal embarrassing story, and cringe about it in bed all night."
+      scores:
+        E: 2
+        P: 1
+    b:
+      text:
+        zh: "大聲抱怨現場的音樂很爛、飲料很難喝，然後躲在角落跟主辦人的狗或貓聊了整整兩個小時。"
+        en: "Complain loudly about the bad music or drinks, then hide in the corner chatting with the host's pet for two hours."
+      scores:
+        E: 1
+        S: 1
+    c:
+      text:
+        zh: "死守在食物桌旁邊，默默地把所有點心吃光，然後在沒有跟任何人說再見的情況下，像幽靈一樣悄悄離場。"
+        en: "Glue yourself to the snack table, quietly eat everything, and vanish like a ghost without saying goodbye to anyone."
+      scores:
+        I: 2
+        L: 1
+    d:
+      text:
+        zh: "坐在沙發角落，表情像個被綁架的人質，死盯著手錶，等待一個符合社交禮儀的最早時間點逃跑。"
+        en: "Sit in a corner with the face of a hostage, staring at your watch, waiting for the earliest polite moment to flee."
+      scores:
+        I: 1
+        A: 1

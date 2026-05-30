@@ -1,0 +1,54 @@
+title:
+  zh: "橘貓人格缺陷臨床診斷"
+  en: "Orange Cat Personality Clinic"
+subtitle:
+  zh: "由橘貓院長親自主持。我們不提供溫暖的心理諮商，只提供刻薄的實話。請準備好接受你的人格缺陷剖析。"
+  en: "Conducted by the Orange Cat Examiner. We don't do therapy-speak; we only serve cold, hard, judgmental truth. Get ready to face your cognitive deficiencies."
+start_btn:
+  zh: "開始診斷"
+  en: "Start Diagnosis"
+lang_zh:
+  zh: "繁體中文"
+  en: "繁體中文"
+lang_en:
+  zh: "English"
+  en: "English"
+question_progress:
+  zh: "診斷進度: {current}/{total}"
+  en: "Diagnostic Progress: {current}/{total}"
+calculating:
+  zh: "正在對你的大腦缺陷進行掃描..."
+  en: "Scanning your cognitive deficiencies..."
+restart_btn:
+  zh: "重新診斷"
+  en: "Restart Diagnosis"
+copy_btn:
+  zh: "複製診斷報告"
+  en: "Copy Diagnosis Report"
+copy_success:
+  zh: "複製成功！去發給你的倒楣朋友看吧。"
+  en: "Copied! Go share it with your miserable friends."
+diagnostician_title:
+  zh: "診斷醫師：橘貓院長"
+  en: "Lead Diagnostician: Orange Cat Examiner"
+cat_remark_label:
+  zh: "院長叮嚀"
+  en: "Examiner's Remarks"
+strength_label:
+  zh: "隱藏優勢"
+  en: "Hidden Strength"
+risk_label:
+  zh: "致命風險"
+  en: "Main Risk"
+excuses_label:
+  zh: "常見藉口"
+  en: "Common Excuses"
+workaround_label:
+  zh: "故障解決指南"
+  en: "Workaround Protocol"
+compatibility_label:
+  zh: "系統相容類型"
+  en: "Systems Compatibility"
+symptoms_label:
+  zh: "主要症狀"
+  en: "Primary Symptoms"

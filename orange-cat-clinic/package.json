@@ -1,0 +1,15 @@
+{
+  "name": "orange-cat-clinic",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Orange Cat Personality Clinic — build tooling for a static bilingual personality test.",
+  "scripts": {
+    "build": "node tools/build.js",
+    "validate": "node tools/build.js --check",
+    "simulate": "node tools/simulate.js"
+  },
+  "dependencies": {
+    "js-yaml": "^4.1.1"
+  }
+}

@@ -1,0 +1,105 @@
+meta:
+  title:
+    zh-Hant: 橘貓人格診斷所：人生故障 16 型
+    en: "Orange Cat Personality Clinic: 16 Broken Personality Types"
+  description:
+    zh-Hant: 一間由橘貓主治的低預算人格診斷所。請誠實作答。本所仍會保持懷疑。
+    en: A low-budget personality clinic run by an orange cat. Answer honestly. The clinic will remain suspicious.
+ui:
+  languageLabel:
+    zh-Hant: 語言
+    en: Language
+  landingEyebrow:
+    zh-Hant: 低預算臨床人格分類
+    en: Low-Budget Clinical Personality Sorting
+  landingTitle:
+    zh-Hant: 橘貓人格診斷所：人生故障 16 型
+    en: "Orange Cat Personality Clinic: 16 Broken Personality Types"
+  landingIntro:
+    zh-Hant: 由橘貓主考官依據 12 題生活故障樣本，判定你是哪一型可管理人類異常。不提供安慰。不提供成長建議。只提供一張看起來很正式的報告。
+    en: The Orange Cat Examiner classifies your manageable human malfunction using 12 ordinary failure samples. No comfort. No growth advice. Just a report that looks official enough.
+  examinerTitle:
+    zh-Hant: 主考官觀察
+    en: Examiner Observation
+  examinerLine:
+    zh-Hant: 你的情緒處理系統目前疑似卡住。請坐好，不要把這叫做旅程。
+    en: Your emotional processing appears to be buffering. Please sit properly and stop calling this a journey.
+  startButton:
+    zh-Hant: 開始診斷
+    en: Begin Examination
+  progressLabel:
+    zh-Hant: 第 {current} 題，共 {total} 題
+    en: Question {current} of {total}
+  progressNote:
+    zh-Hant: 正在測量多餘的自我意識
+    en: Measuring unnecessary self-awareness
+  backButton:
+    zh-Hant: 上一題
+    en: Previous
+  nextButton:
+    zh-Hant: 下一題
+    en: Next
+  resultButton:
+    zh-Hant: 查看診斷
+    en: See Diagnosis
+  incompleteMessage:
+    zh-Hant: 本題尚未採樣。橘貓不接受空白病歷。
+    en: This sample is blank. The Orange Cat does not accept empty charts.
+  resultHeader:
+    zh-Hant: 診斷完成
+    en: Diagnosis Complete
+  resultSubhead:
+    zh-Hant: 你的人格已被歸類為可管理故障。
+    en: Your personality has been classified as a manageable fault.
+  scoreTitle:
+    zh-Hant: 臨床分數紀錄
+    en: Clinical Score Record
+  symptoms:
+    zh-Hant: 主要症狀
+    en: Main Symptoms
+  hiddenStrength:
+    zh-Hant: 隱藏強項
+    en: Hidden Strength
+  mainRisk:
+    zh-Hant: 主要風險
+    en: Main Risk
+  commonExcuses:
+    zh-Hant: 常見藉口
+    en: Common Excuses
+  workaround:
+    zh-Hant: 建議 workaround
+    en: Suggested Workaround
+  compatibility:
+    zh-Hant: 相容故障型
+    en: Compatibility
+  examinerComment:
+    zh-Hant: 橘貓主考官評語
+    en: Orange Cat Examiner Comment
+  copyButton:
+    zh-Hant: 複製診斷文字
+    en: Copy Result Text
+  copiedButton:
+    zh-Hant: 已複製
+    en: Copied
+  copyFailed:
+    zh-Hant: 無法自動複製。已選取診斷文字，請手動複製。
+    en: Automatic copy failed. The diagnosis text is selected for manual copy.
+  restartButton:
+    zh-Hant: 申請第二意見
+    en: Request Second Opinion
+  footer:
+    zh-Hant: 本診斷所不負責準確性、復原狀況或個人成長。
+    en: This clinic is not responsible for accuracy, recovery, or personal growth.
+  copyTemplate:
+    zh-Hant: |
+      我的橘貓診斷結果是：{code} {name}
+
+      {summary}
+
+      橘貓主考官：{comment}
+    en: |
+      My Orange Cat diagnosis is: {code} {name}
+
+      {summary}
+
+      Orange Cat Examiner: {comment}
