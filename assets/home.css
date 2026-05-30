@@ -1,0 +1,259 @@
+/* ===========================================================================
+   橘貓人格診斷所 — 比較首頁樣式 (assets/home.css)
+   ---------------------------------------------------------------------------
+   這支樣式只服務「首頁 index.html」,跟三個版本各自的 CSS 完全分開,
+   所以首頁長相是獨立的一套(暖奶油底 + 橘色重點 + 圓角卡片),
+   不會影響、也不依賴任何一個版本的樣式。
+
+   閱讀順序:① 色彩變數 → ② 基本重置 → ③ 背景柔光 → ④ 頁首 →
+            ⑤ 主視覺 → ⑥ 概念兩欄 → ⑦ 版本卡片 → ⑧ 按鈕 →
+            ⑨ 其他(免責/頁尾)→ ⑩ 響應式與動畫偏好。
+   =========================================================================== */
+
+/* ---------- ① 色彩與尺寸變數:改這裡就能換整頁主色 ---------- */
+:root {
+  --cream: #fff8ef;        /* 頁面底色:溫暖的奶油白 */
+  --card: #ffffff;         /* 卡片底色 */
+  --ink: #2f2620;          /* 主要文字(深咖啡,不用純黑比較柔和) */
+  --muted: #7c7167;        /* 次要文字 */
+  --line: #ece2d4;         /* 分隔線 / 邊框 */
+  --orange: #f08a24;       /* 品牌橘 */
+  --orange-deep: #d9741a;  /* hover 用的深橘 */
+  --orange-soft: #ffe9d2;  /* 淺橘底(標籤、選取狀態) */
+  --plum: #b8472f;         /* 點綴用的磚紅 */
+
+  --radius: 16px;          /* 卡片圓角 */
+  --shadow: 0 10px 30px rgba(80, 50, 20, 0.08);  /* 柔和陰影 */
+  --max: 1080px;           /* 內容最大寬度 */
+  --font: "Noto Sans TC", system-ui, -apple-system, "Microsoft JhengHei", sans-serif;
+}
+
+/* ---------- ② 基本重置 ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.65;
+  /* 用漸層讓背景多一點層次,從上方淺橘過渡到奶油白 */
+  background-image: linear-gradient(180deg, #fff3e2 0%, var(--cream) 38%);
+  min-height: 100vh;
+  overflow-x: hidden;          /* 避免背景柔光超出畫面造成橫向捲動 */
+}
+h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+
+/* ---------- ③ 背景柔光:兩團模糊的橘色圓,純裝飾 ---------- */
+.blob {
+  position: fixed;
+  z-index: 0;
+  filter: blur(70px);          /* 模糊成一團光暈 */
+  opacity: 0.5;
+  pointer-events: none;        /* 不擋滑鼠點擊 */
+}
+.blob--1 {
+  width: 380px; height: 380px;
+  background: #ffcf9a;
+  border-radius: 50%;
+  top: -120px; right: -80px;
+}
+.blob--2 {
+  width: 320px; height: 320px;
+  background: #ffd9c2;
+  border-radius: 50%;
+  bottom: -140px; left: -100px;
+}
+
+/* 讓所有實際內容疊在柔光之上 */
+.site-header, main, .site-footer { position: relative; z-index: 1; }
+
+/* ---------- ④ 頁首:品牌 + 語言切換 ---------- */
+.site-header {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand__cat { width: 44px; height: 44px; flex: 0 0 auto; }
+.brand__text { font-weight: 900; font-size: 18px; letter-spacing: 0.02em; }
+
+/* 語言切換的兩顆藥丸按鈕 */
+.lang { display: inline-flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px; }
+.lang__btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+/* 目前選中的語言(由 home.js 加上 is-active) */
+.lang__btn.is-active { background: var(--orange); color: #fff; }
+
+/* ---------- ⑤ 主視覺 Hero ---------- */
+.hero {
+  max-width: 760px;
+  margin: 24px auto 8px;
+  padding: 40px 24px 16px;
+  text-align: center;
+}
+.hero__eyebrow {
+  display: inline-block;
+  color: var(--plum);
+  background: var(--orange-soft);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin-bottom: 18px;
+}
+.hero__title { font-size: clamp(34px, 6vw, 56px); font-weight: 900; line-height: 1.1; }
+.hero__subtitle { font-size: clamp(18px, 3vw, 24px); color: var(--orange-deep); font-weight: 700; margin-top: 8px; }
+.hero__lead { color: var(--muted); font-size: 17px; margin: 20px auto 28px; max-width: 600px; }
+
+/* ---------- ⑥ 概念兩欄:左邊講相同、右邊講不同 ---------- */
+.concept {
+  max-width: var(--max);
+  margin: 24px auto;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 桌機並排兩欄 */
+  gap: 20px;
+}
+.concept__col {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  box-shadow: var(--shadow);
+}
+.concept__h { font-size: 19px; margin-bottom: 14px; }
+.concept__list li {
+  position: relative;
+  padding-left: 26px;
+  margin-bottom: 10px;
+  color: var(--muted);
+}
+/* 每個項目前面加一個橘色貓掌 emoji,當作清單符號 */
+.concept__list li::before {
+  content: "🐾";
+  position: absolute;
+  left: 0; top: 0;
+  font-size: 14px;
+}
+
+/* ---------- ⑦ 版本卡片(本頁主角)---------- */
+.versions { max-width: var(--max); margin: 48px auto 8px; padding: 0 24px; }
+.section-h { font-size: clamp(24px, 4vw, 32px); font-weight: 900; text-align: center; }
+.section-hint { text-align: center; color: var(--muted); margin-top: 8px; margin-bottom: 28px; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);  /* 三張卡片並排 */
+  gap: 20px;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+/* 滑鼠移上去時卡片微微浮起,給點回饋 */
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px rgba(80, 50, 20, 0.14);
+  border-color: var(--orange);
+}
+.card__tag {
+  align-self: flex-start;
+  background: var(--orange-soft);
+  color: var(--plum);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+.card__title { font-size: 22px; font-weight: 900; margin-top: 16px; }
+.card__desc { color: var(--muted); font-size: 15px; margin-top: 10px; flex: 1; }  /* flex:1 把按鈕推到底部對齊 */
+
+/* ---------- ⑧ 按鈕 ---------- */
+.btn {
+  display: inline-block;
+  font-family: inherit;
+  font-weight: 700;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color .15s ease, transform .05s ease;
+}
+.btn--primary {
+  background: var(--orange);
+  color: #fff;
+  padding: 14px 30px;
+  font-size: 17px;
+}
+.btn--primary:hover { background: var(--orange-deep); }
+.btn--primary:active { transform: translateY(1px); }
+
+.btn--card {
+  margin-top: 22px;
+  background: var(--ink);
+  color: #fff;
+  text-align: center;
+  padding: 12px 18px;
+  font-size: 15px;
+}
+.btn--card:hover { background: var(--orange-deep); }
+.btn--card:active { transform: translateY(1px); }
+
+/* 鍵盤聚焦時的外框(無障礙) */
+.btn:focus-visible, .lang__btn:focus-visible {
+  outline: 3px solid var(--orange);
+  outline-offset: 2px;
+}
+
+/* ---------- ⑨ 免責聲明 + 頁尾 ---------- */
+.disclaimer {
+  max-width: 720px;
+  margin: 48px auto 0;
+  padding: 16px 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.site-footer {
+  max-width: var(--max);
+  margin: 40px auto 0;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 13px;
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- ⑩ 響應式:平板與手機 ---------- */
+@media (max-width: 860px) {
+  /* 概念兩欄與三張卡片改成直排 */
+  .concept { grid-template-columns: 1fr; }
+  .cards { grid-template-columns: 1fr; }
+}
+
+/* 使用者若在系統設定「減少動態效果」,就關掉位移與過場動畫 */
+@media (prefers-reduced-motion: reduce) {
+  .card, .btn { transition: none !important; }
+}

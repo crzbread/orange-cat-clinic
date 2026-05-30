@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  橘貓人格診斷所 — 比較首頁 (index.html)
+  ----------------------------------------------------------------------------
+  這是整個專案的「大門」。它本身不是測驗,而是一個比較入口:
+  同一份「橘貓人格測驗」交給三個不同的 AI 各自實作,這頁把三個版本並排,
+  讓訪客點進去親自體驗、比較風格與效果。
+
+  ‧ 純靜態(只有 HTML / CSS / JS,沒有後端),可直接丟上 Vercel。
+  ‧ 樣式在 assets/home.css、互動與中英切換在 assets/home.js。
+  ‧ 三個版本的連結用「相對路徑」,在 Vercel、本機伺服器、甚至直接開檔都能用。
+  ============================================================================
+-->
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="橘貓人格診斷所:同一份『人生故障 16 型』測驗,交給三個不同 AI 各自實作的並排比較。" />
+  <title>橘貓人格診斷所 · 三個 AI 版本比較</title>
+
+  <!-- 字型:Noto Sans TC(中文)。沒載到也會自動退回系統字型,不影響功能。 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- 首頁專用樣式 -->
+  <link rel="stylesheet" href="assets/home.css" />
+</head>
+<body>
+  <!-- 背景裝飾用的兩團柔光,純視覺,放最底層 -->
+  <div class="blob blob--1" aria-hidden="true"></div>
+  <div class="blob blob--2" aria-hidden="true"></div>
+
+  <!-- ===================== 頁首:品牌 + 語言切換 ===================== -->
+  <header class="site-header">
+    <div class="brand">
+      <!-- 首頁自己畫的橘貓 LOGO(戴著聽診器的院長),刻意跟三個版本長得不一樣 -->
+      <svg class="brand__cat" viewBox="0 0 64 64" aria-hidden="true">
+        <!-- 耳朵 -->
+        <path d="M14 26 L12 10 L28 20 Z" fill="#f3902f" stroke="#3a2c1e" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M50 26 L52 10 L36 20 Z" fill="#f3902f" stroke="#3a2c1e" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- 臉 -->
+        <circle cx="32" cy="36" r="20" fill="#f9a64a" stroke="#3a2c1e" stroke-width="2.5"/>
+        <!-- 兩條虎斑 -->
+        <path d="M26 20 L27 28 M32 18 L32 27 M38 20 L37 28" fill="none" stroke="#3a2c1e" stroke-width="1.6" stroke-linecap="round"/>
+        <!-- 半瞇的眼睛(院長很懶) -->
+        <path d="M22 36 q4 3 8 0" fill="none" stroke="#3a2c1e" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M34 36 q4 3 8 0" fill="none" stroke="#3a2c1e" stroke-width="2.4" stroke-linecap="round"/>
+        <!-- 鼻子與嘴 -->
+        <path d="M32 40 l0 3 M32 43 q-3 2 -6 0 M32 43 q3 2 6 0" fill="none" stroke="#3a2c1e" stroke-width="1.8" stroke-linecap="round"/>
+        <!-- 聽診器(點出『診所院長』的身分) -->
+        <path d="M44 44 q8 4 8 12" fill="none" stroke="#c0492b" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="52" cy="57" r="3" fill="#c0492b"/>
+      </svg>
+      <span class="brand__text" data-i18n="brand">橘貓人格診斷所</span>
+    </div>
+
+    <!-- 語言切換:兩顆藥丸按鈕,點了會記在瀏覽器(localStorage),下次來自動沿用 -->
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" class="lang__btn" data-lang="zh">中文</button>
+      <button type="button" class="lang__btn" data-lang="en">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== 主視覺 Hero ===================== -->
+    <section class="hero">
+      <p class="hero__eyebrow" data-i18n="hero_eyebrow">三個 AI · 同一份測驗 · 三種風格</p>
+      <h1 class="hero__title" data-i18n="hero_title">橘貓人格診斷所</h1>
+      <p class="hero__subtitle" data-i18n="hero_subtitle">人生故障 16 型</p>
+      <p class="hero__lead" data-i18n="hero_lead">
+        同一份由「橘貓院長」主持的人格測驗,交給三個不同的 AI 各自打造。
+        概念一樣,做法卻完全不同——點進去,看看哪一版最對你的味。
+      </p>
+      <a class="btn btn--primary" href="#versions" data-i18n="hero_cta">看三個版本 ↓</a>
+    </section>
+
+    <!-- ===================== 共同概念 vs 各自差異 ===================== -->
+    <section class="concept">
+      <div class="concept__col">
+        <h2 class="concept__h" data-i18n="same_title">三個版本一樣的地方</h2>
+        <ul class="concept__list">
+          <li data-i18n="same_1">主題:由慵懶又毒舌的橘貓院長替你的「人生故障」看診</li>
+          <li data-i18n="same_2">12 道題目,測出 16 種「故障人格」其中一型</li>
+          <li data-i18n="same_3">中英雙語,結果可一鍵複製分享</li>
+          <li data-i18n="same_4">純前端靜態網站,資料都從 YAML 產生</li>
+        </ul>
+      </div>
+      <div class="concept__col">
+        <h2 class="concept__h" data-i18n="diff_title">三個 AI 不一樣的地方</h2>
+        <ul class="concept__list">
+          <li data-i18n="diff_1">診斷軸與型號代碼:每個 AI 自己設計一套</li>
+          <li data-i18n="diff_2">題目與結果文案:各寫各的,語氣風格不同</li>
+          <li data-i18n="diff_3">介面設計:深色玻璃感 / 極簡 / 臨床診療單</li>
+          <li data-i18n="diff_4">程式架構:狀態機、ES module、IIFE 各有取捨</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== 三個版本卡片(本頁重點)===================== -->
+    <section class="versions" id="versions">
+      <h2 class="section-h" data-i18n="versions_title">三個 AI 版本,點進去比一比</h2>
+      <p class="section-hint" data-i18n="versions_hint">小撇步:在新分頁分別打開三個版本,並排比較最有感。</p>
+
+      <div class="cards">
+        <!--
+          每張卡片 = 一個版本。href 用相對路徑指到該版本實際的進入頁:
+            AGV    → agv-version/public/index.html(它的網站根目錄在 public/)
+            CODEX  → codex-version/index.html
+            ORANGE → orange-cat-clinic/index.html
+          target="_blank" 讓它開新分頁,方便三個並排比較。
+        -->
+        <article class="card">
+          <span class="card__tag" data-i18n="agv_tag">版本一 · Antigravity</span>
+          <h3 class="card__title" data-i18n="agv_title">深色玻璃擬態</h3>
+          <p class="card__desc" data-i18n="agv_desc">霓虹光暈、毛玻璃質感的單頁式體驗,搭配載入動畫與深色高級風。</p>
+          <a class="btn btn--card" href="agv-version/public/index.html" target="_blank" rel="noopener" data-i18n="enter">進入體驗 →</a>
+        </article>
+
+        <article class="card">
+          <span class="card__tag" data-i18n="codex_tag">版本二 · Codex</span>
+          <h3 class="card__title" data-i18n="codex_title">極簡模組化</h3>
+          <p class="card__desc" data-i18n="codex_desc">乾淨留白、以 JavaScript 模組動態渲染,計分邏輯獨立、結構清楚。</p>
+          <a class="btn btn--card" href="codex-version/index.html" target="_blank" rel="noopener" data-i18n="enter">進入體驗 →</a>
+        </article>
+
+        <article class="card">
+          <span class="card__tag" data-i18n="orange_tag">版本三 · Orange Cat</span>
+          <h3 class="card__title" data-i18n="orange_title">臨床診療單</h3>
+          <p class="card__desc" data-i18n="orange_desc">仿照診所掛號單/診斷書的版面,附故障型號印章與手繪貓頭,無障礙做得最完整。</p>
+          <a class="btn btn--card" href="orange-cat-clinic/index.html" target="_blank" rel="noopener" data-i18n="enter">進入體驗 →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 免責聲明 ===================== -->
+    <p class="disclaimer" data-i18n="disclaimer">
+      本測驗純屬娛樂,並非任何醫療、心理或專業診斷。如果覺得「被說中了」,那只是剛好而已。
+    </p>
+  </main>
+
+  <!-- ===================== 頁尾 ===================== -->
+  <footer class="site-footer">
+    <span data-i18n="footer">橘貓人格診斷所 · 三個 AI 版本並排比較</span>
+  </footer>
+
+  <!-- 首頁互動邏輯(中英切換、平滑捲動)。defer:等 HTML 解析完才執行。 -->
+  <script defer src="assets/home.js"></script>
+</body>
+</html>
