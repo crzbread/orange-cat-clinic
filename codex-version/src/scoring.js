@@ -87,7 +87,8 @@ export function scoreAnswers(data, answers) {
     return breakTie(dimension, evidence[dimension.id] || []);
   });
 
-  // 把各維度的特質字母用「-」串成最終代碼,例如 "A-C-E"。
+  // 把每個維度勝出那一端的「特質代碼」用「-」串成最終代碼。
+  // 本專案有 4 個維度、每段是兩碼,所以實際長得像 "TK-RD-DM-RC"。
   const code = traits.join("-");
   // 用這個代碼去結果清單裡找出對應的結果文案。
   const result = data.results.find((item) => item.code === code);

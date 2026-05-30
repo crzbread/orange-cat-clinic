@@ -20,7 +20,7 @@
   --orange: #f08a24;       /* 品牌橘 */
   --orange-deep: #d9741a;  /* hover 用的深橘 */
   --orange-soft: #ffe9d2;  /* 淺橘底(標籤、選取狀態) */
-  --plum: #b8472f;         /* 點綴用的磚紅 */
+  --plum: #a83d27;         /* 點綴用的磚紅(加深過,確保小字標籤達 WCAG AA 對比) */
 
   --radius: 16px;          /* 卡片圓角 */
   --shadow: 0 10px 30px rgba(80, 50, 20, 0.08);  /* 柔和陰影 */
@@ -98,7 +98,8 @@ a { color: inherit; text-decoration: none; }
   transition: background-color .15s ease, color .15s ease;
 }
 /* 目前選中的語言(由 home.js 加上 is-active) */
-.lang__btn.is-active { background: var(--orange); color: #fff; }
+/* 選中語言:橘底 + 深色字(對比約 5.9:1,通過 WCAG AA;搭配 aria-pressed 讓螢幕報讀也知道) */
+.lang__btn.is-active { background: var(--orange); color: var(--ink); }
 
 /* ---------- ⑤ 主視覺 Hero ---------- */
 .hero {
@@ -203,7 +204,7 @@ a { color: inherit; text-decoration: none; }
 }
 .btn--primary {
   background: var(--orange);
-  color: #fff;
+  color: var(--ink);        /* 深色字配橘底,對比約 5.9:1,通過 WCAG AA(白字只有 2.5:1 不及格) */
   padding: 14px 30px;
   font-size: 17px;
 }
@@ -218,13 +219,25 @@ a { color: inherit; text-decoration: none; }
   padding: 12px 18px;
   font-size: 15px;
 }
-.btn--card:hover { background: var(--orange-deep); }
+/* hover 改成橘底 + 深色字(對比足夠;若維持白字配深橘只有 3.25:1 不及格) */
+.btn--card:hover { background: var(--orange); color: var(--ink); }
 .btn--card:active { transform: translateY(1px); }
 
 /* 鍵盤聚焦時的外框(無障礙) */
 .btn:focus-visible, .lang__btn:focus-visible {
   outline: 3px solid var(--orange);
   outline-offset: 2px;
+}
+
+/* 視覺隱藏、但螢幕報讀仍讀得到(用來放「另開新分頁」等無障礙提示) */
+.sr-only {
+  position: absolute;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ---------- ⑨ 免責聲明 + 頁尾 ---------- */
@@ -256,4 +269,6 @@ a { color: inherit; text-decoration: none; }
 /* 使用者若在系統設定「減少動態效果」,就關掉位移與過場動畫 */
 @media (prefers-reduced-motion: reduce) {
   .card, .btn { transition: none !important; }
+  /* 連 hover 的位移也一併取消,只保留陰影/邊框回饋,避免突兀的瞬間跳動 */
+  .card:hover { transform: none; }
 }

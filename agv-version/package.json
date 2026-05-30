@@ -1,6 +1,7 @@
 {
   "name": "occ-agv-version",
   "version": "1.0.0",
+  "private": true,
   "description": "Orange Cat Personality Clinic: 16 Broken Personality Types",
   "main": "public/index.html",
   "scripts": {

@@ -9,7 +9,8 @@
 
   ‧ 純靜態(只有 HTML / CSS / JS,沒有後端),可直接丟上 Vercel。
   ‧ 樣式在 assets/home.css、互動與中英切換在 assets/home.js。
-  ‧ 三個版本的連結用「相對路徑」,在 Vercel、本機伺服器、甚至直接開檔都能用。
+  ‧ 三個版本的連結用「相對路徑」,在 Vercel 或本機伺服器(yarn dev)都能正確開啟。
+    注意:codex 版採用 ES Module,直接用 file:// 雙擊開檔會被瀏覽器 CORS 擋住,請改用本機伺服器或 Vercel。
   ============================================================================
 -->
 <html lang="zh-Hant">
@@ -58,8 +59,8 @@
 
     <!-- 語言切換:兩顆藥丸按鈕,點了會記在瀏覽器(localStorage),下次來自動沿用 -->
     <div class="lang" role="group" aria-label="Language">
-      <button type="button" class="lang__btn" data-lang="zh">中文</button>
-      <button type="button" class="lang__btn" data-lang="en">EN</button>
+      <button type="button" class="lang__btn" data-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" class="lang__btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
   </header>
 
@@ -115,21 +116,27 @@
           <span class="card__tag" data-i18n="agv_tag">版本一 · Antigravity</span>
           <h3 class="card__title" data-i18n="agv_title">深色玻璃擬態</h3>
           <p class="card__desc" data-i18n="agv_desc">霓虹光暈、毛玻璃質感的單頁式體驗,搭配載入動畫與深色高級風。</p>
-          <a class="btn btn--card" href="agv-version/public/index.html" target="_blank" rel="noopener" data-i18n="enter">進入體驗 →</a>
+          <a class="btn btn--card" href="agv-version/public/index.html" target="_blank" rel="noopener">
+            <span data-i18n="enter">進入體驗 →</span><span class="sr-only" data-i18n="new_tab"> (另開新分頁)</span>
+          </a>
         </article>
 
         <article class="card">
           <span class="card__tag" data-i18n="codex_tag">版本二 · Codex</span>
           <h3 class="card__title" data-i18n="codex_title">極簡模組化</h3>
           <p class="card__desc" data-i18n="codex_desc">乾淨留白、以 JavaScript 模組動態渲染,計分邏輯獨立、結構清楚。</p>
-          <a class="btn btn--card" href="codex-version/index.html" target="_blank" rel="noopener" data-i18n="enter">進入體驗 →</a>
+          <a class="btn btn--card" href="codex-version/index.html" target="_blank" rel="noopener">
+            <span data-i18n="enter">進入體驗 →</span><span class="sr-only" data-i18n="new_tab"> (另開新分頁)</span>
+          </a>
         </article>
 
         <article class="card">
           <span class="card__tag" data-i18n="orange_tag">版本三 · Orange Cat</span>
           <h3 class="card__title" data-i18n="orange_title">臨床診療單</h3>
           <p class="card__desc" data-i18n="orange_desc">仿照診所掛號單/診斷書的版面,附故障型號印章與手繪貓頭,無障礙做得最完整。</p>
-          <a class="btn btn--card" href="orange-cat-clinic/index.html" target="_blank" rel="noopener" data-i18n="enter">進入體驗 →</a>
+          <a class="btn btn--card" href="orange-cat-clinic/index.html" target="_blank" rel="noopener">
+            <span data-i18n="enter">進入體驗 →</span><span class="sr-only" data-i18n="new_tab"> (另開新分頁)</span>
+          </a>
         </article>
       </div>
     </section>

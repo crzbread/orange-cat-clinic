@@ -53,6 +53,8 @@
     orange_desc:  { zh: "仿照診所掛號單/診斷書的版面,附故障型號印章與手繪貓頭,無障礙做得最完整。", en: "Laid out like a clinic intake form, with a fault-code stamp and a hand-drawn cat head; the most complete accessibility." },
 
     enter:        { zh: "進入體驗 →", en: "Open it →" },
+    new_tab:      { zh: " (另開新分頁)", en: " (opens in a new tab)" },
+    lang_group:   { zh: "語言", en: "Language" },
 
     disclaimer:   { zh: "本測驗純屬娛樂,並非任何醫療、心理或專業診斷。如果覺得「被說中了」,那只是剛好而已。", en: "For entertainment only — not a medical, psychological, or professional diagnosis. If it feels like it's reading you, that's just a coincidence." },
     footer:       { zh: "橘貓人格診斷所 · 三個 AI 版本並排比較", en: "Orange Cat Personality Clinic · Three AI builds, side by side" }
@@ -84,10 +86,16 @@
     // 2) 更新 <html lang>,對 SEO 與無障礙(螢幕報讀)友善
     document.documentElement.lang = (lang === "zh") ? "zh-Hant" : "en";
 
-    // 3) 更新語言按鈕的「選中」狀態
+    // 3) 更新語言按鈕的「選中」狀態(CSS class 給視覺、aria-pressed 給螢幕報讀)
     document.querySelectorAll(".lang__btn").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.getAttribute("data-lang") === lang);
+      var on = (btn.getAttribute("data-lang") === lang);
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", String(on));
     });
+
+    // 4) 語言切換群組的無障礙標籤,也跟著語言走(原本在 HTML 裡寫死英文 Language)
+    var group = document.querySelector(".lang");
+    if (group && I18N.lang_group) group.setAttribute("aria-label", I18N.lang_group[lang]);
   }
 
   /* ---------- 切換語言並記住 ---------- */
