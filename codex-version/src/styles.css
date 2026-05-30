@@ -1,3 +1,21 @@
+/* ============================================================
+   這個檔案在做什麼？
+   這是 CODEX 版「貓咪診所測驗」網頁的樣式表 (CSS)。
+   它負責整個畫面的長相：顏色、字型、版面排版、按鈕外觀、
+   貓咪臉的圖案（純用 CSS 畫出來的，沒有用圖片），以及
+   手機版的響應式調整。
+   閱讀順序大致是：
+   1. :root      → 全站共用的「設計變數」(顏色、陰影、字型)
+   2. 全域基礎    → body、按鈕等通用樣式
+   3. 版面外框    → .page-shell 頁首頁尾
+   4. 各個畫面區塊 → 首頁(landing)、測驗卡(quiz-card)、結果頁(result)
+   5. @media      → 螢幕變窄（手機）時的版面調整
+   小提醒：改顏色時優先改 :root 裡的變數，全站會一起變。
+   ============================================================ */
+
+/* :root 等於整個網頁的最外層，這裡用「CSS 變數」(--開頭) 定義
+   一整套配色與共用設定。其他地方用 var(--名稱) 來取用，
+   想換主題色只要改這裡一處就好。 */
 :root {
   color-scheme: light;
   --paper: #f7f3ea;
@@ -19,10 +37,17 @@
     sans-serif;
 }
 
+/* 套用到「所有元素」(* 是萬用選擇器)。
+   box-sizing: border-box 讓寬高把邊框和內距算進去，
+   排版時尺寸比較好抓，是現代網頁的常見預設。 */
 * {
   box-sizing: border-box;
 }
 
+/* body 是整個頁面的底。
+   這裡把預設邊距歸零、讓高度至少撐滿一個螢幕(100vh)，
+   背景則疊了兩條淡綠色漸層線，做出「方格筆記紙」的效果
+   (background-size: 32px 32px 控制方格大小)。 */
 body {
   margin: 0;
   min-height: 100vh;
@@ -34,6 +59,10 @@ body {
   color: var(--ink);
 }
 
+/* 按鈕和下拉選單預設不會繼承字型，這裡強制讓它們
+   沿用頁面字型(font: inherit)，外觀才一致。
+   下面再補上：滑鼠移到按鈕變成手指、被停用(disabled)
+   時變成禁止符號並調淡。 */
 button,
 select {
   font: inherit;
@@ -48,6 +77,11 @@ button:disabled {
   opacity: 0.45;
 }
 
+/* .page-shell 是整個頁面的外框容器。
+   width 用 min() 取「1120px」和「畫面寬減 32px」中較小的，
+   等於：螢幕大時最多 1120px、螢幕小時自動留邊。
+   margin: 0 auto 讓它水平置中；grid 把頁面切成
+   「頁首 / 主內容(1fr 吃滿剩餘空間) / 頁尾」三段。 */
 .page-shell {
   width: min(1120px, calc(100% - 32px));
   min-height: 100vh;
@@ -56,6 +90,9 @@ button:disabled {
   grid-template-rows: auto 1fr auto;
 }
 
+/* 頁首與頁尾共用：用 flex 把內容左右撐開
+   (justify-content: space-between)、垂直置中。
+   下面那段 .site-footer 再單獨把頁尾改成置中、字小、淡色。 */
 .site-header,
 .site-footer {
   display: flex;
@@ -72,6 +109,8 @@ button:disabled {
   text-align: center;
 }
 
+/* .brand 是左上角的品牌連結(logo + 文字)。
+   去掉底線、用 flex 讓圖案和文字並排、字重加粗。 */
 .brand {
   color: inherit;
   text-decoration: none;
@@ -86,6 +125,10 @@ button:disabled {
   overflow-wrap: anywhere;
 }
 
+/* ---- 小貓臉圖案 (logo 用，純 CSS 畫的) ----
+   .brand-mark 是裝貓臉的小框。position: relative 很重要，
+   因為下面貓耳、貓臉都用 absolute 定位，會以這個框為基準。
+   flex: 0 0 auto 表示這個框尺寸固定、不被壓縮。 */
 .brand-mark {
   width: 42px;
   height: 38px;
@@ -93,12 +136,17 @@ button:disabled {
   flex: 0 0 auto;
 }
 
+/* 小貓臉(logo)和大貓臉(主考官)共用的底色與外框：
+   橘底 + 深色描邊。差別在大小，各自的細節在下面分開設定。 */
 .cat-face,
 .examiner-cat {
   background: var(--orange);
   border: 3px solid var(--ink);
 }
 
+/* 小貓的「臉」本體。inset 用上/左右/下的方式貼在 brand-mark 內，
+   border-radius 四個角給不同比例，做出上圓下方的貓臉形狀。
+   裡面用 flex 把兩顆眼睛置中並排。 */
 .cat-face {
   position: absolute;
   inset: 8px 1px 0;
@@ -109,6 +157,8 @@ button:disabled {
   gap: 8px;
 }
 
+/* 貓耳朵：用一個小方塊 rotate(45deg) 轉 45 度變成尖角，
+   再靠下面的 .left / .right 分別貼到左上和右上角。 */
 .cat-ear,
 .examiner-ear {
   position: absolute;
@@ -130,6 +180,7 @@ button:disabled {
   right: 6px;
 }
 
+/* 貓眼睛：細長的深色小條，border-radius: 999px 讓兩端變圓。 */
 .cat-eye,
 .examiner-eye {
   display: block;
@@ -139,6 +190,9 @@ button:disabled {
   border-radius: 999px;
 }
 
+/* 右上角的語言切換區(文字標籤 + 下拉選單)。
+   inline-flex 讓標籤和選單並排對齊；下面那段再設定
+   選單本身的外框、圓角和內距。 */
 .language-control {
   display: inline-flex;
   align-items: center;
@@ -155,6 +209,9 @@ button:disabled {
   padding: 8px 10px;
 }
 
+/* .app 是主內容區(頁首頁尾之間)。
+   align-content: center 讓內容在垂直方向置中，
+   上下各留 28px 內距。 */
 .app {
   outline: none;
   display: grid;
@@ -162,6 +219,10 @@ button:disabled {
   padding: 28px 0;
 }
 
+/* ===== 首頁 (landing) =====
+   用 grid 切成左右兩欄：左邊是主文案(較寬, 1.25 份)，
+   右邊是主考官貓的面板(較窄, 至少 280px)。
+   手機版會在最底下的 @media 改成上下排。 */
 .landing {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(280px, 0.75fr);
@@ -169,6 +230,9 @@ button:disabled {
   align-items: stretch;
 }
 
+/* 所有「卡片」共用的外觀：半透明米白底、淡邊框、圓角、陰影。
+   把這些區塊統一成一致的卡片風格(首頁文案、測驗卡、
+   診斷報告、分數面板、主考官面板都套這組)。 */
 .hero-copy,
 .quiz-card,
 .diagnosis-report,
@@ -184,6 +248,8 @@ button:disabled {
   padding: clamp(32px, 7vw, 72px);
 }
 
+/* .eyebrow 是標題上方那行小字(俗稱「眉標」)，
+   常用來放分類或標語。這裡做成橘色、粗體、全大寫。 */
 .eyebrow {
   margin: 0 0 12px;
   color: var(--orange-dark);
@@ -199,6 +265,8 @@ p {
   margin-top: 0;
 }
 
+/* 大標題 h1。font-size 用 clamp(最小, 隨螢幕縮放, 最大)，
+   讓字體在大小螢幕間自動伸縮但不會太誇張。 */
 h1 {
   max-width: 780px;
   margin-bottom: 18px;
@@ -214,6 +282,9 @@ h1 {
   line-height: 1.75;
 }
 
+/* ===== 按鈕樣式 =====
+   三種按鈕(主要、次要、選項)共用：圓角、最小高度 44px
+   (符合手指可點的觸控建議大小)、加上滑順的過場動畫。 */
 .primary-button,
 .secondary-button,
 .option-button {
@@ -225,6 +296,8 @@ h1 {
     border-color 140ms ease;
 }
 
+/* 當選項按鈕的角色是 radio(單選) 時，把瀏覽器預設外觀關掉
+   (appearance: none)，這樣才能完全用我們自己的樣式畫。 */
 .option-button[role="radio"] {
   appearance: none;
 }
@@ -236,6 +309,8 @@ h1 {
   font-weight: 800;
 }
 
+/* 主要按鈕(最重要的動作，例如「開始測驗」)：橘底，
+   右下角用實心位移陰影做出立體貼紙感。 */
 .primary-button {
   background: var(--orange);
   color: #1d130b;
@@ -247,18 +322,25 @@ h1 {
   color: var(--ink);
 }
 
+/* 滑鼠移上去時(:hover)，按鈕整體上移 1px，做出輕微浮起的回饋。 */
 .primary-button:hover,
 .secondary-button:hover,
 .option-button:hover {
   transform: translateY(-1px);
 }
 
+/* ===== 主考官面板 (首頁右側) =====
+   裝大貓臉、印章、說明文字的卡片。
+   position: relative 給內部絕對定位元素當基準；
+   overflow: hidden 把超出邊界的裝飾(例如貓耳)裁掉。 */
 .examiner-panel {
   padding: 26px;
   position: relative;
   overflow: hidden;
 }
 
+/* 「診所印章」效果：靠右(margin-left: auto)、橘色外框文字、
+   transform: rotate(5deg) 稍微歪斜，像蓋上去的橡皮章。 */
 .clinic-stamp {
   width: max-content;
   margin-left: auto;
@@ -269,6 +351,9 @@ h1 {
   transform: rotate(5deg);
 }
 
+/* 大隻的主考官貓臉。aspect-ratio: 1 強制正方形(寬高相等)，
+   再用 border-radius 修成貓臉形狀，內部 flex 放兩顆眼睛。
+   下面的 .examiner-ear / -eye / -mouth 補上耳朵、眼睛、嘴巴。 */
 .examiner-cat {
   width: 164px;
   aspect-ratio: 1;
@@ -293,6 +378,7 @@ h1 {
   height: 30px;
 }
 
+/* 大貓的嘴巴：只用一條下邊框(border-bottom)畫出一道弧線/橫線。 */
 .examiner-mouth {
   position: absolute;
   bottom: 44px;
@@ -300,6 +386,7 @@ h1 {
   border-bottom: 3px solid var(--ink);
 }
 
+/* 統一這幾個面板裡 h2 小標題的大小與下方間距。 */
 .examiner-panel h2,
 .score-panel h2,
 .report-section h2 {
@@ -312,12 +399,17 @@ h1 {
   line-height: 1.7;
 }
 
+/* ===== 測驗卡 (quiz-card) =====
+   作答時顯示的主卡片，置中、最寬 820px，內距隨螢幕縮放。
+   裡面包含進度列、題目、選項、上一題/下一題按鈕。 */
 .quiz-card {
   width: min(820px, 100%);
   margin: 0 auto;
   padding: clamp(22px, 5vw, 44px);
 }
 
+/* 進度列文字(例如「第 3 題 / 共 10 題」)：
+   用 flex 把左右兩端文字分開、淡色小字。 */
 .progress-row {
   display: flex;
   justify-content: space-between;
@@ -327,6 +419,9 @@ h1 {
   font-size: 0.92rem;
 }
 
+/* 進度條的「軌道」(灰底外框)。overflow: hidden 讓裡面那條
+   綠色進度(下面的 .progress-track span)被圓角裁齊。
+   進度長度由 JS 動態調整裡面 span 的寬度。 */
 .progress-track {
   height: 10px;
   margin-bottom: 30px;
@@ -346,11 +441,15 @@ h1 {
   font-size: clamp(1.55rem, 4vw, 2.45rem);
 }
 
+/* 選項清單容器：用 grid 讓每個選項上下堆疊、彼此間隔 12px。 */
 .options {
   display: grid;
   gap: 12px;
 }
 
+/* 單一個選項按鈕。grid 切成兩欄：
+   左欄 42px 放圓形字母(A/B/C...)，右欄 1fr 放選項文字。
+   選到時的高亮樣式在下面的 .option-button.selected。 */
 .option-button {
   width: 100%;
   display: grid;
@@ -364,11 +463,15 @@ h1 {
   line-height: 1.45;
 }
 
+/* 被選中的選項(JS 會加上 .selected 這個 class)：
+   邊框變深、底色變成淡橘，讓使用者看出選了哪個。 */
 .option-button.selected {
   border-color: var(--ink);
   background: #f6d9bd;
 }
 
+/* 選項前面的圓形字母標(A、B、C…)：藍底白字的圓圈，
+   place-items: center 讓字母在圓圈正中央。 */
 .option-letter {
   width: 34px;
   height: 34px;
@@ -380,12 +483,15 @@ h1 {
   font-weight: 900;
 }
 
+/* 表單提示訊息(例如「請先選一個答案」)，用橘色粗體提醒。 */
 .form-message {
   margin: 16px 0 0;
   color: var(--orange-dark);
   font-weight: 700;
 }
 
+/* 導覽列(上一題/下一題)與結果頁的操作列共用：
+   用 flex 左右排開按鈕。手機版會在 @media 改成上下排。 */
 .nav-row,
 .result-actions {
   display: flex;
@@ -394,6 +500,10 @@ h1 {
   margin-top: 26px;
 }
 
+/* ===== 結果頁版面 (result-layout) =====
+   測驗做完的頁面。grid 切成左右兩欄：
+   左邊是診斷報告(吃滿剩餘空間)，右邊是固定 310px 的分數面板。
+   標題與底部操作列用 grid-column: 1 / -1 橫跨整列。 */
 .result-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 310px;
@@ -401,6 +511,8 @@ h1 {
   align-items: start;
 }
 
+/* 結果頁最上方的標題區，橫跨整列(1 / -1)，
+   下方用雙線(double)邊框做出像證書/報告的分隔。 */
 .result-header {
   grid-column: 1 / -1;
   border-bottom: 3px double var(--line);
@@ -423,6 +535,7 @@ h1 {
   padding: clamp(20px, 4vw, 34px);
 }
 
+/* 診斷摘要：藍色、較大字、粗體，作為報告最醒目的結論句。 */
 .summary {
   color: var(--blue);
   font-size: 1.2rem;
@@ -430,6 +543,7 @@ h1 {
   line-height: 1.6;
 }
 
+/* 報告中的各小節：上方用淡線分隔，做出條列分段的感覺。 */
 .report-section {
   padding: 18px 0;
   border-top: 1px solid var(--line);
@@ -447,6 +561,7 @@ h1 {
   padding-left: 20px;
 }
 
+/* 「主考官評語」小框：暖色底加邊框，把這段評語框起來突顯。 */
 .examiner-note {
   background: #f9ead9;
   border: 1px solid #e6c7a7;
@@ -454,11 +569,15 @@ h1 {
   padding: 18px;
 }
 
+/* 分數面板：position: sticky 讓它在捲動時「黏」在距頂端 16px，
+   報告很長時分數仍會跟著停留在視野裡(手機版會改回 static)。 */
 .score-panel {
   position: sticky;
   top: 16px;
 }
 
+/* 分數面板裡的每一行(項目+數值)，上方用淡線分隔。
+   下面 strong / em 分別控制粗體標籤與橘色強調的數值。 */
 .score-line {
   display: grid;
   gap: 3px;
@@ -476,11 +595,16 @@ h1 {
   font-weight: 800;
 }
 
+/* 結果頁底部的操作按鈕列：橫跨整列、按鈕靠左排列。
+   (覆寫前面 .nav-row,.result-actions 共用的 space-between) */
 .result-actions {
   grid-column: 1 / -1;
   justify-content: flex-start;
 }
 
+/* 複製備援用的文字框：當「一鍵複製」失敗時，
+   顯示這個 textarea 讓使用者自己手動選取複製。
+   下面 .copy-fallback[hidden] 在不需要時把它隱藏。 */
 .copy-fallback {
   grid-column: 1 / -1;
   width: min(680px, 100%);
@@ -497,6 +621,10 @@ h1 {
   display: none;
 }
 
+/* ===== 響應式：手機/窄螢幕 (寬度 <= 760px) =====
+   螢幕變窄時的調整：外框留邊縮小、頁首改直排、
+   雙欄版面(首頁與結果頁)改成單欄上下排、
+   卡片去掉陰影、按鈕列改直排、分數面板取消黏附。 */
 @media (max-width: 760px) {
   .page-shell {
     width: min(100% - 22px, 1120px);

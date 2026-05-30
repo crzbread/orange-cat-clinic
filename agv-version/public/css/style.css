@@ -1,3 +1,21 @@
+/* =============================================================
+ * 【這個檔案在做什麼】
+ * 這是「橘貓性格診所」AGV 版的整份樣式表(CSS)。
+ * 整體走「玻璃擬態 + 深色模式」風格:深色背景、半透明毛玻璃卡片、
+ * 橘色(琥珀色)的霓虹光暈點綴。
+ *
+ * 畫面是一個單頁應用(SPA),靠切換 .screen-section 的 .active 來
+ * 顯示不同步驟,流程共四個畫面:
+ *   1. 首頁(landing)    2. 答題(quiz)
+ *   3. 計算中(loading)   4. 結果(result)
+ *
+ * 【新手怎麼讀這個檔】
+ *   - 先看下面的 :root,裡面是「顏色/字型/動畫曲線」的全域變數,
+ *     後面整份檔案都用 var(--xxx) 來引用,改色只要改這裡。
+ *   - 接著由上往下,大致就是「全域 → 版面 → 各畫面 → 響應式」的順序。
+ *   - 結尾的 @media 是手機/平板的版面微調。
+ * ============================================================= */
+
 /* -------------------------------------------------------------
  * ORANGE CAT PERSONALITY CLINIC: PREMIUM SLEEK DARK-MODE STYLES
  * Designed with a high-aesthetic Cyber-Slate & Neon Amber theme
@@ -6,17 +24,26 @@
 /* IMPORT OUTFIT & NOTO SANS TC FROM GOOGLE FONTS */
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
 
+/* CSS 全域變數(放在 :root 代表整份文件都能用)
+ * 把顏色、字型、轉場動畫曲線集中管理。
+ * 之後用 var(--名稱) 取用;想改整體配色,改這裡就好,不用全檔搜尋取代。 */
 /* CSS VARIABLES */
 :root {
+    /* 底色系:obsidian 是最深的頁面背景,slate 是次深;
+     * slate-card 帶透明度(0.7)是給毛玻璃卡片用的半透明背景;
+     * border 是極淡的白色描邊,focus 是滑鼠移上去時改用的橘色描邊。 */
     --bg-obsidian: #0d0e12;
     --bg-slate: #161821;
     --slate-card: rgba(22, 24, 33, 0.7);
     --slate-border: rgba(255, 255, 255, 0.06);
     --slate-border-focus: rgba(255, 152, 0, 0.35);
     
+    /* 文字色:white 是主要白色字,muted 是次要的灰色字(說明、提示用)。 */
     --text-white: #f8f9fa;
     --text-muted: #8b949e;
     
+    /* 主題橘色系列:primary 是主橘色,light/dark 是亮一階/暗一階,
+     * accent 是強調用;glow 系列是「帶透明度的橘」,專門拿來做光暈陰影。 */
     --orange-primary: #ff9800;
     --orange-light: #ffb74d;
     --orange-dark: #e65100;
@@ -24,14 +51,23 @@
     --orange-glow: rgba(255, 152, 0, 0.15);
     --orange-glow-strong: rgba(255, 152, 0, 0.35);
     
+    /* 紫光/紅光:給背景光暈用的點綴色,讓深色背景不會死板。 */
     --purple-glow: rgba(103, 58, 183, 0.08);
     --red-glow: rgba(239, 83, 80, 0.1);
     
+    /* font-outfit:字型堆疊,英數用 Outfit、中文用 Noto Sans TC,
+     *   後面那串是各系統的後備字型(找不到前面的就往後退)。
+     * transition-smooth:平順的轉場曲線。
+     * transition-bounce:結尾會「回彈一下」的曲線,互動更有彈性感。 */
     --font-outfit: 'Outfit', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+/* 重置與基礎樣式:
+ * 用萬用選擇器 * 把所有元素的預設外距/內距歸零,
+ * 並統一用 border-box(設定寬高時把 padding 和邊框算進去,排版較直覺)。
+ * 最後一行是手機點擊時不要出現灰色高亮方塊。 */
 /* RESET & BASE STYLES */
 * {
     margin: 0;
@@ -40,6 +76,9 @@
     -webkit-tap-highlight-color: transparent;
 }
 
+/* 頁面主體:套上深色底與白字、預設字型。
+ * overflow-x: hidden 防止背景光暈超出畫面時跑出水平捲軸;
+ * 用 flex 直向排列並 space-between,讓 header 在上、footer 被推到最下面。 */
 body {
     background-color: var(--bg-obsidian);
     color: var(--text-white);
@@ -52,6 +91,10 @@ body {
     justify-content: space-between;
 }
 
+/* 背景光暈效果:
+ * 這是兩顆很大、模糊到不行的彩色圓球,固定貼在畫面角落當氣氛背景。
+ * position: fixed 讓它捲動時不動;blur(120px) 把它糊成一團光;
+ * z-index: -10 壓在所有內容最底下;pointer-events: none 讓它不擋滑鼠點擊。 */
 /* BACKDROP GLOW EFFECTS */
 .bg-glow {
     position: fixed;
@@ -65,6 +108,8 @@ body {
     will-change: transform;
 }
 
+/* 橘色光暈放右上、紫色光暈放左下,各自用 pulseGlow 動畫緩慢呼吸,
+ * 兩者時間長度與方向不同(alternate / alternate-reverse),避免同步看起來呆板。 */
 .bg-glow-orange {
     top: -15vw;
     right: -10vw;
@@ -79,11 +124,14 @@ body {
     animation: pulseGlow 14s infinite alternate-reverse ease-in-out;
 }
 
+/* 光暈呼吸動畫:慢慢放大並微微位移,製造活著的流動感。 */
 @keyframes pulseGlow {
     0% { transform: scale(1) translate(0, 0); }
     100% { transform: scale(1.15) translate(3vw, 2vw); }
 }
 
+/* 整體版面外框:把內容置中,並限制最大寬度 1200px,兩側留白。
+ * margin: 0 auto 是讓這個固定寬度的容器水平置中的標準寫法。 */
 /* APP LAYOUT WRAPPER */
 .app-layout {
     display: flex;
@@ -95,6 +143,8 @@ body {
     padding: 0 1.5rem;
 }
 
+/* 頁首:左邊放品牌 LOGO、右邊放語言切換鈕。
+ * justify-content: space-between 把兩者推到最左和最右。 */
 /* HEADER: BRANDING & LANGUAGE SWITCHER */
 .app-header {
     display: flex;
@@ -119,6 +169,8 @@ body {
     text-shadow: 0 0 10px rgba(255, 152, 0, 0.4);
 }
 
+/* 語言切換器:做成一顆膠囊狀的「開關底座」(圓角 30px),
+ * 裡面塞 .lang-btn 按鈕,目前選中的那顆會加上 .active 變橘底。 */
 .lang-switch-wrapper {
     display: flex;
     background: rgba(255, 255, 255, 0.03);
@@ -145,6 +197,7 @@ body {
     color: var(--text-white);
 }
 
+/* .active 是「目前語言」的狀態:橘底深字 + 橘色陰影,讓使用者一眼看出選了哪個。 */
 .lang-btn.active {
     background: var(--orange-primary);
     color: var(--bg-obsidian);
@@ -152,6 +205,8 @@ body {
     font-weight: 700;
 }
 
+/* 主內容區:用 flex-grow: 1 把剩餘空間吃滿,並讓裡面的畫面置中。
+ * 這樣 header 在上、footer 在下,中間內容會被撐開並垂直置中。 */
 /* MAIN GLASSMORPHIC PANEL */
 .app-main-panel {
     flex-grow: 1;
@@ -161,6 +216,10 @@ body {
     padding: 2.5rem 0;
 }
 
+/* 畫面區塊(SPA 切換的核心):
+ * 每個步驟畫面(首頁/答題/計算中/結果)都是一個 .screen-section。
+ * 預設 display: none 全部藏起來,只有被 JS 加上 .active 的那一個會顯示,
+ * 並帶 0.4 秒淡入 + 上移的動畫。這就是「不換頁也能切畫面」的做法。 */
 /* SCREEN SECTIONS (SPA STATE TOGGLING) */
 .screen-section {
     display: none;
@@ -176,6 +235,8 @@ body {
     animation: screenFadeIn 0.5s forwards cubic-bezier(0.23, 1, 0.32, 1);
 }
 
+/* 畫面淡入動畫:從上面定義的「透明 + 下移 20px」狀態,
+ * 過渡到「完全不透明 + 回到原位」。 */
 @keyframes screenFadeIn {
     to {
         opacity: 1;
@@ -183,11 +244,16 @@ body {
     }
 }
 
+/* =========== 畫面 1:首頁(Landing) ===========
+ * 大標題 + 副標說明 + 診斷師卡片 + 開始按鈕。 */
 /* 1. LANDING SCREEN STYLES */
 .landing-content {
     text-align: center;
 }
 
+/* 主標題:用「漸層當文字顏色」的技巧 —— 先鋪一層白到橘的漸層背景,
+ * 再用 background-clip: text 把背景裁切成文字形狀,
+ * 並把文字本身填透明(text-fill-color: transparent),就能看見底下的漸層。 */
 .main-title {
     font-size: 2.75rem;
     font-weight: 900;
@@ -206,6 +272,10 @@ body {
     margin: 0 auto 2.5rem auto;
 }
 
+/* 診斷師卡片(首頁那張橘貓自我介紹卡):
+ * 這是典型的「毛玻璃卡片」—— 半透明背景 + backdrop-filter: blur 把卡片後面
+ * 的東西糊掉,做出磨砂玻璃感。position: relative + overflow: hidden 是為了
+ * 配合下面 ::before 那條橘色頂線(超出範圍的部分會被裁掉)。 */
 /* Diagnostician Card */
 .diagnostician-card {
     display: flex;
@@ -224,6 +294,7 @@ body {
     overflow: hidden;
 }
 
+/* ::before 偽元素:在卡片最上緣畫一條「兩端透明、中間橘」的漸層細線當裝飾。 */
 .diagnostician-card::before {
     content: '';
     position: absolute;
@@ -234,6 +305,7 @@ body {
     background: linear-gradient(90deg, transparent, var(--orange-primary), transparent);
 }
 
+/* 貓咪頭像區:flex-shrink: 0 讓它在空間不足時也不被壓縮,維持固定大小。 */
 .cat-avatar-wrapper {
     flex-shrink: 0;
     width: 110px;
@@ -270,6 +342,10 @@ body {
     line-height: 1.6;
 }
 
+/* =========== 按鈕系統 ===========
+ * .btn 是所有按鈕共用的基底(字型、內距、圓角、彈性轉場),
+ * 再用 .btn-primary / .btn-secondary 等延伸出不同外觀。
+ * user-select: none 防止連點時不小心選到按鈕文字。 */
 /* BUTTON SYSTEMS */
 .btn {
     background: transparent;
@@ -288,6 +364,8 @@ body {
     user-select: none;
 }
 
+/* 主要按鈕:橘底深字,是最醒目的「主行動按鈕」(例如「開始診斷」)。
+ * hover 時往上浮 3px 並加橘色光暈,做出被吸起來的回饋感。 */
 .btn-primary {
     background: var(--orange-primary);
     color: var(--bg-obsidian);
@@ -299,6 +377,7 @@ body {
     background: var(--orange-light);
 }
 
+/* 次要按鈕:幾乎透明的淡白底 + 細邊框,用在不那麼重要的動作(例如「重新測驗」)。 */
 .btn-secondary {
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--slate-border);
@@ -312,6 +391,9 @@ body {
     box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
 }
 
+/* 發光按鈕:加上「掃光」特效。原理是用 ::after 做一條斜向的白色光帶,
+ * 平常藏在按鈕左外側(opacity: 0),hover 時把它滑過整顆按鈕並顯現,
+ * 看起來就像一道反光掃過去。overflow: hidden 確保光帶超出的部分被裁掉。 */
 .btn-glowing {
     position: relative;
     overflow: hidden;
@@ -335,6 +417,7 @@ body {
     opacity: 1;
 }
 
+/* 按鈕內的小圖示(例如箭頭):hover 時讓它往右滑一點,暗示「點下去會前進」。 */
 .btn-icon {
     flex-shrink: 0;
     transition: var(--transition-smooth);
@@ -349,6 +432,8 @@ body {
     justify-content: center;
 }
 
+/* =========== 畫面 2:答題(Quiz) ===========
+ * 上方進度條 + 題目文字 + 一排選項卡片。 */
 /* 2. QUIZ SCREEN STYLES */
 .quiz-header {
     margin-bottom: 2.5rem;
@@ -363,6 +448,8 @@ body {
     letter-spacing: 0.5px;
 }
 
+/* 進度條:外層 container 是灰色軌道(底槽),overflow: hidden 把超出的填色裁掉,
+ * 圓角才不會被內層方角破壞。 */
 .progress-bar-container {
     width: 100%;
     height: 8px;
@@ -372,6 +459,8 @@ body {
     border: 1px solid rgba(255, 255, 255, 0.02);
 }
 
+/* 進度條的橘色填充:寬度(width)由 JS 依答題進度動態調整,
+ * 這裡的 transition: width 讓它「平滑長出來」而不是瞬間跳。 */
 .progress-bar-fill {
     height: 100%;
     background: linear-gradient(90deg, var(--orange-dark), var(--orange-primary));
@@ -392,12 +481,16 @@ body {
     color: var(--text-white);
 }
 
+/* 選項區:直向排列所有選項卡片,卡片之間留 1.15rem 間距。 */
 .options-grid {
     display: flex;
     flex-direction: column;
     gap: 1.15rem;
 }
 
+/* 單一選項卡片:同樣是毛玻璃風格、可點擊。
+ * 左邊放一顆圓形「選項字母」(A/B/C...),右邊放選項文字。
+ * hover 時整張卡片上浮並微微放大、邊框變橘,給很強的可點擊提示。 */
 .option-card {
     display: flex;
     align-items: center;
@@ -424,10 +517,13 @@ body {
     box-shadow: 0 8px 30px rgba(255, 152, 0, 0.12);
 }
 
+/* :active 是「正在被按下」的瞬間,稍微縮小做出按壓回饋。 */
 .option-card:active {
     transform: scale(0.99);
 }
 
+/* 選項前面的圓形字母標(A/B/C):圓形外框 + 置中文字。
+ * 滑鼠移到整張卡片(下面的 :hover .option-letter)時,這顆圓會跟著變橘發光。 */
 .option-letter {
     display: flex;
     align-items: center;
@@ -462,12 +558,16 @@ body {
     color: var(--text-white);
 }
 
+/* =========== 畫面 3:計算中(Loading) ===========
+ * 一個旋轉的圓環 + 中間眨動的貓掌 + 文字提示,假裝正在分析答案。 */
 /* 3. LOADING (CALCULATING) SCREEN STYLES */
 .loading-content {
     text-align: center;
     padding: 3rem 0;
 }
 
+/* 轉圈動畫的容器:position: relative 當作定位基準,
+ * 好讓裡面的旋轉環與貓掌(都是 absolute)以它為座標原點疊在一起。 */
 .loading-spinner-wrapper {
     position: relative;
     width: 160px;
@@ -475,6 +575,9 @@ body {
     margin: 0 auto 3rem auto;
 }
 
+/* 旋轉環:做法是「四邊都透明、只有上邊(border-top)是橘色」的圓框,
+ * 再讓整個圓無限旋轉,就會看到一段橘色弧線繞圈跑 —— 經典的 loading 轉圈。
+ * 下面的 ::before 額外畫一圈很淡的完整圓,當作底圈讓畫面更完整。 */
 .spinner-ring {
     box-sizing: border-box;
     display: block;
@@ -502,6 +605,8 @@ body {
     z-index: -1;
 }
 
+/* 中央貓掌:用 top/left 50% 加上 translate(-50%, -50%) 是把元素「正中對齊」
+ * 容器中心的標準寫法(先把左上角放到中心,再往回拉自身一半的寬高)。 */
 .paw-icon-container {
     position: absolute;
     top: 50%;
@@ -517,11 +622,13 @@ body {
     animation: pawBlink 1.4s ease-in-out infinite alternate;
 }
 
+/* rotateRing:轉一整圈(0 到 360 度),配合 infinite 就一直轉。 */
 @keyframes rotateRing {
     0% { transform: rotate(0deg); }
     100% { transform: rotate(360deg); }
 }
 
+/* pawBlink:讓中央貓掌一邊忽明忽暗、一邊輕微縮放與左右搖,做出「眨眼/呼吸」感。 */
 @keyframes pawBlink {
     0% {
         opacity: 0.3;
@@ -542,6 +649,8 @@ body {
     margin-bottom: 1rem;
 }
 
+/* 載入子步驟文字:由 JS 輪流替換內容(例如「分析中…」「比對性格…」)。
+ * min-height 預留固定高度,避免文字長短不同時整塊版面上下跳動。 */
 .loading-substep {
     font-size: 1.1rem;
     color: var(--orange-light);
@@ -552,12 +661,17 @@ body {
     transition: opacity 0.2s ease-out;
 }
 
+/* =========== 畫面 4:結果(Result) ===========
+ * 上方診斷代碼徽章 + 標題,中間用網格排各種結果卡片(摘要、症狀、貓咪評語…),
+ * 最下方是分享/重測之類的行動按鈕。 */
 /* 4. RESULT SCREEN STYLES */
 .result-header {
     text-align: center;
     margin-bottom: 3rem;
 }
 
+/* 診斷代碼徽章:橘色描邊的膠囊外框,搭配內外雙重橘光陰影,
+ * 用來框住結果代碼(例如某種性格代號),很有「證書/印章」的儀式感。 */
 .code-badge {
     display: inline-block;
     background: rgba(255, 152, 0, 0.1);
@@ -568,6 +682,8 @@ body {
     box-shadow: 0 0 20px rgba(255, 152, 0, 0.2), inset 0 0 12px rgba(255, 152, 0, 0.15);
 }
 
+/* #result-code 是用 id 選的單一元素:顯示結果代碼本身的大號橘字。
+ * (用 # 代表整頁只有一個,JS 會把算出來的代碼塞進這裡。) */
 #result-code {
     font-size: 2.5rem;
     font-weight: 900;
@@ -584,6 +700,8 @@ body {
     margin-top: 0.5rem;
 }
 
+/* 結果區網格:用 CSS Grid 切成左右兩欄(左欄 1.15 份、右欄 0.85 份,左邊較寬)。
+ * 到了平板/手機,下面的 @media 會把它改成單欄上下堆疊。 */
 /* Grid Layout for Result Sections */
 .result-grid {
     display: grid;
@@ -598,6 +716,8 @@ body {
     gap: 1.5rem;
 }
 
+/* 通用毛玻璃卡片:結果頁各種資訊卡片(摘要、引言、相容性…)共用的底樣式。
+ * 半透明背景 + blur 磨砂感 + 陰影,hover 時邊框與陰影加深,稍微浮起。 */
 /* Glassmorphic Result Card */
 .glass-panel {
     background: var(--slate-card);
@@ -615,10 +735,12 @@ body {
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
 }
 
+/* 工具類:在卡片左邊加一條橘色粗邊,用來強調某些重點卡片(像加底線標記)。 */
 .border-accent-orange {
     border-left: 4px solid var(--orange-primary);
 }
 
+/* 卡片標題列:卡片內最上方那一條(小圖示 + 標題文字),底下用淡線分隔內容。 */
 .card-header-area {
     display: flex;
     align-items: center;
@@ -641,6 +763,8 @@ body {
     letter-spacing: 0.5px;
 }
 
+/* 以下是結果卡片裡各種「內容文字」的專屬樣式:
+ * 摘要、症狀清單、引言、解法/優勢/風險文字、相容性徽章等,各有不同的字級與顏色。 */
 /* Specific inner content types */
 .summary-text {
     font-size: 1.15rem;
@@ -663,6 +787,8 @@ body {
     color: var(--text-white);
 }
 
+/* 用 ::before 自己畫一顆橘色的圓點當項目符號(取代瀏覽器預設的黑點),
+ * 配合 li 的 padding-left 與這裡的 absolute 定位,把圓點貼在文字左側。 */
 .symptoms-list li::before {
     content: "•";
     position: absolute;
@@ -673,6 +799,7 @@ body {
     top: -0.1rem;
 }
 
+/* 引言文字:斜體 + 左邊一條橘色直線,做出「引用名言」的視覺效果。 */
 .quote-text {
     font-size: 1.1rem;
     font-style: italic;
@@ -688,6 +815,8 @@ body {
     color: var(--text-white);
 }
 
+/* 相容性徽章:小標籤樣式(例如「最速配:某代碼」),
+ * 用 inset 內陰影做出微微下凹的質感。 */
 .compatibility-badge {
     display: inline-block;
     background: rgba(255, 255, 255, 0.03);
@@ -700,6 +829,8 @@ body {
     box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
+/* 橘貓評語卡(像對話框):左邊小貓頭像 + 右邊一段貓咪口吻的評語。
+ * 整張卡帶淡橘背景與橘色描邊,跟一般灰色玻璃卡做出區別,強調這是貓的發言。 */
 /* Cat speech bubble comment card */
 .cat-comment-card {
     display: flex;
@@ -755,6 +886,8 @@ body {
     line-height: 1.6;
 }
 
+/* 結果頁底部的行動按鈕區(分享、重新測驗等):
+ * 水平置中排列,flex-wrap 讓空間不夠時自動換行。 */
 /* Result Footer Actions */
 .result-footer-ctas {
     display: flex;
@@ -768,6 +901,7 @@ body {
     box-shadow: 0 10px 24px rgba(255, 255, 255, 0.05);
 }
 
+/* 頁尾:低調的版權/說明文字,上方一條淡線跟內容分隔。 */
 /* SUBTLE PAGE FOOTER */
 .app-footer {
     text-align: center;
@@ -777,6 +911,9 @@ body {
     color: var(--text-muted);
 }
 
+/* 浮動提示(Toast):從畫面底部彈出的小通知條(例如「已複製連結」)。
+ * 平常用 bottom: -80px 藏在畫面外、opacity: 0、pointer-events: none(不擋點擊);
+ * JS 加上 .active 後會滑上來並顯現。position: fixed 讓它釘在畫面上不隨捲動。 */
 /* TOAST NOTIFICATION CONTAINER */
 .toast-notification {
     position: fixed;
@@ -799,6 +936,7 @@ body {
     transition: opacity 0.3s ease, bottom 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
+/* .active:顯示狀態 —— 滑到距底部 40px、完全不透明、可再次接受互動。 */
 .toast-notification.active {
     bottom: 40px;
     opacity: 1;
@@ -810,6 +948,7 @@ body {
     animation: bouncePaw 0.8s ease infinite alternate;
 }
 
+/* bouncePaw:讓 Toast 裡的小圖示上下輕跳,增添活潑感。 */
 @keyframes bouncePaw {
     to { transform: translateY(-3px); }
 }
@@ -820,8 +959,12 @@ body {
     font-weight: 600;
 }
 
+/* =========== 響應式斷點(Responsive) ===========
+ * 用 @media 依「螢幕最大寬度」套不同樣式,做出手機/平板的版面微調。
+ * 注意:只有在符合寬度條件時,大括號裡的規則才會覆蓋前面的設定。 */
 /* RESPONSIVE BREAKPOINTS */
 
+/* 平板(寬度 ≤ 900px):把結果頁從左右兩欄改成單欄上下堆疊。 */
 /* Tablet displays */
 @media (max-width: 900px) {
     .result-grid {
@@ -830,6 +973,8 @@ body {
     }
 }
 
+/* 手機(寬度 ≤ 600px):整體縮小字級與內距,並把橫向排列的東西改成直向,
+ * 例如診斷師卡片改上下排、底部按鈕改整排直向且滿版,讓小螢幕也好按好讀。 */
 /* Mobile displays */
 @media (max-width: 600px) {
     body {

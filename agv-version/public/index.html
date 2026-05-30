@@ -1,44 +1,87 @@
+<!--
+  ============================================================
+  這個檔案在做什麼？
+  ------------------------------------------------------------
+  這是「橘貓人格診斷所」AGV 版的單頁主畫面（SPA，單一 HTML 頁面）。
+  整個測驗只有這一頁，靠 CSS 切換「目前顯示哪一個畫面」，不會跳轉到別頁。
+
+  畫面總共有 4 個區塊（section），同一時間只會顯示其中一個：
+    1. landing-screen 開場介紹畫面（顯示院長、開始按鈕）
+    2. quiz-screen    答題畫面（顯示題目與 4 個選項）
+    3. loading-screen 計算中的載入動畫畫面
+    4. result-screen  最後的診斷結果畫面
+
+  哪一個畫面被顯示，是用 class="active" 來控制的（樣式寫在 css/style.css）。
+  畫面切換、題目內容、計分與結果，都是由最底下載入的 JS 來操作：
+    - js/data.js  放題目與結果文案等「資料」
+    - js/app.js   放實際的流程邏輯（切換畫面、選答案、算結果）
+
+  按鈕上的 onclick="..." 就是呼叫 app.js 裡的函式，例如：
+    startQuiz()、selectOption('a')、copyResult()、restartTest()、changeLanguage('zh')
+
+  小提醒：HTML 只負責「長相與結構」，真正的行為都在 JS。
+  ============================================================
+-->
 <!DOCTYPE html>
 <html lang="zh-Hant">
+<!-- head：放網頁的「設定」，不會顯示在畫面上（標題、字型、CSS 連結等） -->
 <head>
+    <!-- charset 設成 UTF-8，中文字才不會變亂碼 -->
     <meta charset="UTF-8">
+    <!-- viewport：讓手機等行動裝置能正確縮放，這頁才能做到 RWD（響應式） -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- title：瀏覽器分頁上顯示的標題文字 -->
     <title>橘貓人格診斷所：人生故障 16 型 | Orange Cat Personality Clinic</title>
     <!-- Google Fonts: Outfit (modern sans-serif) & Noto Sans TC -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- 載入這個專案自己的樣式表，畫面的顏色、排版、動畫都寫在這裡面 -->
     <link rel="stylesheet" href="css/style.css">
 </head>
+<!-- body：使用者真正看得到的所有畫面內容都放在這裡 -->
 <body>
+    <!-- 背景裝飾：兩顆會發光的模糊光暈圓圈（純美觀，不影響功能） -->
     <!-- Premium background glowing mesh circles -->
     <div class="bg-glow bg-glow-orange"></div>
     <div class="bg-glow bg-glow-purple"></div>
 
+    <!-- app-layout：整個 App 的最外層容器，把上方 header、中間主面板、下方 footer 包在一起 -->
     <div class="app-layout">
+        <!-- 最上方的標頭列：左邊放 Logo，右邊放中／英文語言切換按鈕 -->
         <!-- Header: Language switcher -->
         <header class="app-header">
             <div class="logo-area">
                 <span class="orange-text">🐾</span> <span id="nav-clinic-name">Orange Cat Clinic</span>
             </div>
+            <!-- 語言切換區：兩顆按鈕當作一組單選鈕（radiogroup），同時只會有一個是 active -->
+            <!-- 點下去會呼叫 app.js 的 changeLanguage()，傳 'zh' 或 'en' 來切換整頁文字 -->
             <div class="lang-switch-wrapper" role="radiogroup" aria-label="Language selection">
                 <button id="lang-toggle-zh" class="lang-btn active" role="radio" aria-checked="true" onclick="changeLanguage('zh')">繁體中文</button>
                 <button id="lang-toggle-en" class="lang-btn" role="radio" aria-checked="false" onclick="changeLanguage('en')">English</button>
             </div>
         </header>
 
+        <!-- 中間的主面板（毛玻璃質感的卡片）：底下 4 個畫面 section 都裝在這裡面 -->
         <!-- Main Glassmorphic Panel -->
         <main class="app-main-panel">
             
+            <!-- ===== 畫面 1：開場介紹（Landing） ===== -->
+            <!-- 一開始就有 active，所以是預設顯示的畫面；按「開始診斷」後會換成 quiz-screen -->
             <!-- 1. LANDING SCREEN -->
             <section id="landing-screen" class="screen-section active">
                 <div class="landing-content">
+                    <!-- 帶 id 的文字（如 landing-title、landing-subtitle）會被 app.js 依語言替換內容 -->
                     <h1 id="landing-title" class="main-title">橘貓人格缺陷臨床診斷</h1>
                     <p id="landing-subtitle" class="subtitle">由橘貓院長親自主持。我們不提供溫暖的心理諮商，只提供刻薄的實話。請準備好接受你的人格缺陷剖析。</p>
                     
+                    <!-- 院長介紹卡：左邊放橘貓頭像，右邊放醫師名稱與歡迎詞 -->
                     <!-- Lead Diagnostician Card -->
                     <div id="diagnostician-card" class="diagnostician-card">
                         <div class="cat-avatar-wrapper">
+                            <!-- 下面整段 SVG 是用程式碼「畫」出來的橘貓圖示（向量圖，放大不會糊） -->
+                            <!-- 細節（耳朵、臉、眼睛、鼻子、鬍鬚等）只是純美術，看不懂可先略過 -->
+                            <!-- 顏色用 var(--xxx) 取自 CSS 變數，方便統一改色 -->
                             <!-- Premium minimalist Orange Cat SVG -->
                             <svg class="cat-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
                                 <circle cx="50" cy="50" r="45" fill="var(--slate-card)" stroke="var(--orange-primary)" stroke-width="2" />
@@ -82,6 +125,8 @@
                         </div>
                     </div>
 
+                    <!-- 開始按鈕：CTA = Call To Action（引導使用者點擊的主要行動按鈕） -->
+                    <!-- 點下去呼叫 startQuiz()，會切換到答題畫面並載入第一題 -->
                     <!-- Start Button Wrapper -->
                     <div class="cta-wrapper">
                         <button id="start-btn" class="btn btn-primary btn-glowing" onclick="startQuiz()">
@@ -92,21 +137,30 @@
                 </div>
             </section>
 
+            <!-- ===== 畫面 2：答題（Quiz） ===== -->
+            <!-- 沒有 active，預設是隱藏的；startQuiz() 之後才會顯示 -->
+            <!-- 這裡的題目文字與選項，每答一題就會被 app.js 換成下一題的內容 -->
             <!-- 2. QUIZ SCREEN -->
             <section id="quiz-screen" class="screen-section">
+                <!-- 進度區：上面顯示「第幾題／共幾題」，下面是進度條 -->
                 <!-- Progress Header -->
                 <div class="quiz-header">
                     <div id="quiz-progress-text" class="progress-text">診斷進度: 1/12</div>
                     <div id="quiz-progress-bar" class="progress-bar-container">
+                        <!-- 進度條的「已填滿」部分：width 由 app.js 隨答題進度動態改變（8.33% = 1/12） -->
                         <div id="quiz-progress-bar-fill" class="progress-bar-fill" style="width: 8.33%;"></div>
                     </div>
                 </div>
 
+                <!-- 題目文字區：quiz-question 的內容會被 app.js 換成目前這一題的題目 -->
                 <!-- Question Text -->
                 <div class="question-container">
                     <h2 id="quiz-question" class="question-text">如果你在公司發言被同事潑冷水，你的第一個內心反應是？</h2>
                 </div>
 
+                <!-- 4 個答案選項（A／B／C／D），每個都是可點的卡片 -->
+                <!-- 點任一個會呼叫 selectOption()，傳入該選項代號（'a'~'d'）給 app.js 記分並進到下一題 -->
+                <!-- 選項上的文字（option-content）也會被 app.js 換成目前這題的對應答案 -->
                 <!-- Answer Options (4 clickable glassmorphic cards) -->
                 <div id="quiz-options" class="options-grid">
                     <button id="option-a" class="option-card" onclick="selectOption('a')">
@@ -128,9 +182,12 @@
                 </div>
             </section>
 
+            <!-- ===== 畫面 3：計算中（Loading） ===== -->
+            <!-- 答完所有題目後短暫顯示，營造「院長正在分析」的氣氛，然後切到結果畫面 -->
             <!-- 3. LOADING (CALCULATING) SCREEN -->
             <section id="loading-screen" class="screen-section">
                 <div class="loading-content">
+                    <!-- 載入動畫：旋轉圓環 + 中間的貓掌圖示，轉動效果由 CSS 負責 -->
                     <!-- High-aesthetic CSS-animated paw print spinner -->
                     <div class="loading-spinner-wrapper">
                         <div class="spinner-ring"></div>
@@ -150,13 +207,18 @@
                         </div>
                     </div>
                     
+                    <!-- 載入時顯示的兩行文字（標題＋小步驟），同樣可由 app.js 抽換成不同語言或不同句子 -->
                     <h2 id="loading-heading" class="loading-title">正在對你的大腦缺陷進行掃描...</h2>
                     <p id="loading-text" class="loading-substep">院長正在分析你的駝背弧度...</p>
                 </div>
             </section>
 
+            <!-- ===== 畫面 4：診斷結果（Result） ===== -->
+            <!-- 計算完成後顯示。下面所有帶 id 的欄位（代碼、名稱、症狀、藉口…）-->
+            <!-- 都是「空殼」，實際內容由 app.js 依使用者的作答結果填進去 -->
             <!-- 4. RESULT SCREEN -->
             <section id="result-screen" class="screen-section">
+                <!-- 結果標頭：上方四碼人格代碼（如 HPSI）＋人格類型名稱 -->
                 <!-- Result Header Area -->
                 <div class="result-header">
                     <div class="code-badge">
@@ -165,11 +227,14 @@
                     <h2 id="result-name" class="result-title">頑固的罐罐監視狂 / The Stubborn Treat Guardian</h2>
                 </div>
 
+                <!-- 結果主體：用格線（grid）排成左右兩欄 -->
                 <!-- Result Main Body Grid Layout -->
                 <div class="result-grid">
                     
+                    <!-- 左欄（主要）：總結、主要症狀、常見藉口、故障解決指南 -->
                     <!-- Left main card: Clinical overview and symptoms -->
                     <div class="result-col-main">
+                        <!-- 總結卡：用一兩句話描述這個人格的核心問題（result-summary 由 JS 填入） -->
                         <!-- Summary -->
                         <div class="result-card glass-panel">
                             <div class="card-icon">📖</div>
@@ -178,6 +243,7 @@
                             </div>
                         </div>
 
+                        <!-- 主要症狀卡：result-symptoms 是一個清單(ul)，JS 會塞入多個 <li> 條列項目 -->
                         <!-- Symptoms -->
                         <div class="result-card glass-panel">
                             <div class="card-header-area">
@@ -193,6 +259,7 @@
                             </div>
                         </div>
 
+                        <!-- 常見藉口卡：用引言區塊(blockquote)呈現這個人格常說的台詞 -->
                         <!-- Excuses -->
                         <div class="result-card glass-panel">
                             <div class="card-header-area">
@@ -204,6 +271,7 @@
                             </div>
                         </div>
 
+                        <!-- 故障解決指南卡：給的「改善建議」；多了 border-accent-orange 用橘色邊框強調 -->
                         <!-- Workaround -->
                         <div class="result-card glass-panel border-accent-orange">
                             <div class="card-header-area">
@@ -216,8 +284,10 @@
                         </div>
                     </div>
 
+                    <!-- 右欄（次要）：院長叮嚀、隱藏優勢、致命風險、相容類型 -->
                     <!-- Right side card: Cat's remark and secondary metrics -->
                     <div class="result-col-side">
+                        <!-- 院長叮嚀卡：左邊小貓頭像＋右邊對話框，呈現院長的一句點評 -->
                         <!-- Cat's speech bubble/comment -->
                         <div class="result-card cat-comment-card">
                             <div class="cat-avatar-mini">
@@ -238,6 +308,7 @@
                             </div>
                         </div>
 
+                        <!-- 隱藏優勢卡：講這個人格其實有的優點（result-strength 由 JS 填入） -->
                         <!-- Hidden Strength -->
                         <div class="result-card glass-panel">
                             <div class="card-header-area">
@@ -249,6 +320,7 @@
                             </div>
                         </div>
 
+                        <!-- 致命風險卡：提醒這個人格最該注意的危機（result-risk 由 JS 填入） -->
                         <!-- Main Risk -->
                         <div class="result-card glass-panel">
                             <div class="card-header-area">
@@ -260,6 +332,7 @@
                             </div>
                         </div>
 
+                        <!-- 系統相容類型卡：顯示和你「最合得來」的另一種人格代碼（result-compatibility 由 JS 填入） -->
                         <!-- Compatibility -->
                         <div class="result-card glass-panel">
                             <div class="card-header-area">
@@ -273,6 +346,9 @@
                     </div>
                 </div>
 
+                <!-- 結果頁底部的兩顆動作按鈕 -->
+                <!--  copyResult()：把診斷報告複製到剪貼簿（成功後會跳出下方的 toast 提示） -->
+                <!--  restartTest()：清掉作答、回到開場畫面重新測一次 -->
                 <!-- Footer CTAs -->
                 <div class="result-footer-ctas">
                     <button id="copy-btn" class="btn btn-secondary btn-glowing-secondary" onclick="copyResult()">
@@ -288,18 +364,23 @@
 
         </main>
         
+        <!-- 頁尾：版權與免責聲明，永遠顯示在所有畫面下方 -->
         <!-- Subtle disclaimer footer -->
         <footer class="app-footer">
             <p>&copy; 2026 Orange Cat Personality Clinic. All diagnostics are 100% subjective and feline-opinionated.</p>
         </footer>
     </div>
 
+    <!-- Toast 小提示：平常隱藏，複製成功時才由 JS 加上顯示用的 class，短暫彈出後自動消失 -->
+    <!-- 放在 app-layout 外面是刻意的，這樣它可以浮在整個畫面最上層 -->
     <!-- Toast Success Notification -->
     <div id="toast-notification" class="toast-notification">
         <span class="toast-icon">🐈</span>
         <span id="toast-message" class="toast-msg">複製成功！去發給你的倒楣朋友看吧。</span>
     </div>
 
+    <!-- 載入 JS：順序很重要！先載 data.js（題目與結果資料），app.js 才有資料可用 -->
+    <!-- 放在 body 最底下，是為了等上面的 HTML 都長好了，JS 才開始操作畫面 -->
     <!-- Load data first, then SPA logic -->
     <script src="js/data.js"></script>
     <script src="js/app.js"></script>

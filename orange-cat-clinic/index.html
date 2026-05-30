@@ -1,3 +1,27 @@
+<!--
+  ============================================================================
+  這個檔案在做什麼?(給新手看的整體導覽)
+  ----------------------------------------------------------------------------
+  這是「橘貓性格門診(Orange Cat Personality Clinic)」ORANGE 版的主畫面 HTML。
+  它是一個單頁、多視圖(multi-view)的小測驗網頁,流程像這樣:
+
+    1) 介紹頁(view-intro):門診抬頭、語言切換、開始按鈕。
+    2) 測驗頁(view-quiz):一題一題作答,有進度條。
+    3) 結果頁(view-result):做完後產生一張「診斷單」。
+    4) 錯誤頁(view-error):萬一資料沒載入成功時的保險畫面。
+
+  重點觀念:
+  - 這個 HTML 幾乎「只放空殼」。畫面上看到的文字大多是空白的,
+    由 app.js 在執行時動態填入(透過 data-ui="..." 和 id="..." 這些掛勾)。
+  - data-ui 屬性:給 app.js 認得「這格要填哪一段 UI 文案」(支援中/英切換)。
+  - id 屬性:給 app.js 用 JS 抓住特定元素、塞入測驗或結果的內容。
+  - 橘貓的頭只畫一次(下方的 <symbol id="cat-head">),之後各畫面用
+    <use href="#cat-head"/> 重複引用,不必重畫,省事又一致。
+  - 同一時間只會顯示一個 view,其他 view 用 hidden 屬性藏起來,由 app.js 切換。
+
+  小提醒:此檔不含任何商業邏輯,純粹是結構與掛勾。要改文案或邏輯請找 data.js / app.js。
+  ============================================================================
+-->
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
@@ -5,7 +29,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Orange Cat Personality Clinic — a deadpan fake clinical diagnosis of your modern failure mode.">
   <title>Orange Cat Personality Clinic</title>
+  <!-- 載入外部樣式表;這個檔本身不寫 CSS,外觀全靠 styles.css -->
   <link rel="stylesheet" href="assets/styles.css">
+  <!--
+    重要:data.js 一定要比 app.js 先載入。
+    因為 data.js 提供題庫與文案(CLINIC_DATA),app.js 執行時才有資料可用。
+    兩支都用 defer:等 HTML 解析完才依「出現順序」執行,順序不會亂掉。
+  -->
   <!-- data.js MUST load before app.js -->
   <script defer src="assets/data.js"></script>
   <script defer src="assets/app.js"></script>
@@ -15,8 +45,15 @@
     The orange cat head is defined once as a reusable inline SVG <symbol>.
     Views reference it via <use href="#cat-head">. Asset-free, single accent + ink strokes.
   -->
+  <!--
+    這個 SVG 寬高設成 0、絕對定位、aria-hidden,所以畫面上看不到它,
+    它的用途只是「定義」一個可重用的貓頭圖形(symbol),不負責顯示。
+    顏色用 var(--orange) / var(--ink) 等 CSS 變數,方便整體換色與保持一致。
+  -->
   <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <!-- symbol:可重用的圖形範本。各畫面用 <use href="#cat-head"/> 引用它 -->
     <symbol id="cat-head" viewBox="0 0 100 100">
+      <!-- 以下每個 <path>/<circle> 都是貓臉的一個部位,從耳朵畫到鬍鬚 -->
       <!-- ears -->
       <path d="M22 30 L18 8 L42 24 Z" fill="var(--orange)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
       <path d="M78 30 L82 8 L58 24 Z" fill="var(--orange)" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round"/>
@@ -41,129 +78,180 @@
     </symbol>
   </svg>
 
+  <!--
+    <main> 是整頁的主要內容容器。下方依序放三個主要 view(介紹/測驗/結果)
+    再加一個錯誤備援 view。一次只顯示一個,其餘用 hidden 隱藏,由 app.js 控制切換。
+  -->
   <main class="page">
 
     <!-- ============================================================= -->
     <!-- VIEW 1 — LANDING / INTRO                                       -->
+    <!-- 介紹頁:第一個看到的畫面。門診抬頭 + 語言切換 + 開始按鈕。       -->
     <!-- ============================================================= -->
+    <!-- letterhead 是「信箋抬頭」風格的版型,讓介紹頁看起來像正式的門診文件 -->
     <section id="view-intro" class="view card letterhead" aria-labelledby="intro-title">
+      <!-- 抬頭上方的裝飾線(純視覺,無內容) -->
       <div class="letterhead__rule"></div>
 
+      <!-- 頁首:左邊放門診名稱與小貓頭,右邊放語言切換 -->
       <header class="letterhead__top">
         <div class="clinic-name">
+          <!-- 引用上方定義好的貓頭(小尺寸)。同樣的寫法後面還會出現好幾次 -->
           <svg class="cat cat--sm" viewBox="0 0 100 100" aria-hidden="true"><use href="#cat-head"/></svg>
+          <!-- 文字留空,app.js 會依 data-ui 鍵 clinic_tagline 填入門診標語 -->
           <span class="clinic-name__text" data-ui="clinic_tagline"></span>
         </div>
 
+        <!-- 語言切換:中文 / 英文兩顆膠囊按鈕,按下會切換整頁文案語言 -->
         <!-- Language toggle -->
         <div class="lang">
           <span class="lang__label" data-ui="lang_label"></span>
           <div class="lang__pills" role="group" aria-label="Language">
+            <!-- data-lang 告訴 app.js「按了要切到哪個語言」;按鈕文字一樣由 data-ui 填入 -->
             <button type="button" class="pill" data-lang="zh" data-ui="lang_zh"></button>
             <button type="button" class="pill" data-lang="en" data-ui="lang_en"></button>
           </div>
         </div>
       </header>
 
+      <!-- hero 主視覺區:大貓頭 + 大標題 + 副標 + 標語,全部文字由 app.js 填入 -->
       <div class="letterhead__hero">
+        <!-- 大尺寸貓頭(cat--lg),一樣引用同一個 #cat-head -->
         <svg class="cat cat--lg" viewBox="0 0 100 100" aria-hidden="true"><use href="#cat-head"/></svg>
         <h1 id="intro-title" class="h1" data-ui="app_title"></h1>
         <p class="muted" data-ui="app_subtitle"></p>
         <p class="tagline" data-ui="clinic_tagline"></p>
       </div>
 
+      <!-- 介紹正文段落(較長的說明文字) -->
       <div class="prose" data-ui="intro_body"></div>
 
+      <!-- 免責聲明;role="note" 讓輔助科技知道這是補充說明 -->
       <div class="disclaimer" role="note" data-ui="disclaimer"></div>
 
+      <!-- 開始測驗按鈕;app.js 監聽它的點擊來切到測驗頁。btn--block-mobile:手機上撐滿整行 -->
       <button type="button" id="start-btn" class="btn btn--primary btn--block-mobile" data-ui="start_button"></button>
 
+      <!-- 頁尾小字 -->
       <footer class="footer" data-ui="footer_note"></footer>
     </section>
 
     <!-- ============================================================= -->
     <!-- VIEW 2 — QUIZ                                                  -->
+    <!-- 測驗頁:一次顯示一題。題目、選項由 app.js 依目前題號動態產生。   -->
     <!-- ============================================================= -->
+    <!-- 預設 hidden(隱藏),按下介紹頁的開始按鈕後才由 app.js 顯示出來 -->
     <section id="view-quiz" class="view card" hidden aria-labelledby="quiz-question">
+      <!-- 進度區:顯示「第幾題/共幾題」文字 + 一條進度條 -->
       <div class="quiz__progress">
+        <!-- 進度文字(例:3 / 8)。aria-live="polite" 讓讀螢幕者在更新時聽到 -->
         <span id="progress-text" class="label" aria-live="polite"></span>
+        <!-- 進度條外框。aria-valuenow 由 app.js 隨作答進度更新 -->
         <div class="progressbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <!-- 進度條的實心填充;app.js 改它的寬度來表現百分比 -->
           <div id="progress-fill" class="progressbar__fill"></div>
         </div>
       </div>
 
+      <!-- 題目文字;app.js 抓這個 id 把目前題目塞進來 -->
       <h2 id="quiz-question" class="h2"></h2>
 
+      <!-- 選項容器(空的)。app.js 會在這裡產生一組選項。role=radiogroup:單選題 -->
       <div id="options" class="options" role="radiogroup" aria-labelledby="quiz-question"></div>
 
+      <!-- 上一題 / 下一題 導覽按鈕 -->
       <div class="quiz__nav">
+        <!-- 上一題(ghost = 次要外觀的按鈕) -->
         <button type="button" id="back-btn" class="btn btn--ghost" data-ui="back_button"></button>
+        <!-- 下一題;預設 disabled(沒選答案不能按),app.js 在選好後才啟用,文字也由它填 -->
         <button type="button" id="next-btn" class="btn btn--primary" disabled></button>
       </div>
     </section>
 
     <!-- ============================================================= -->
     <!-- VIEW 3 — RESULT (diagnosis sheet)                              -->
+    <!-- 結果頁:做完測驗後出現的「診斷單」。                            -->
+    <!-- 規律:凡是 data-ui="..." 的標題文案是固定的;凡是 id="result-*" -->
+    <!-- 的內容是 app.js 依作答結果動態填入的(因人而異)。              -->
     <!-- ============================================================= -->
     <section id="view-result" class="view card sheet" hidden aria-labelledby="result-name">
+      <!-- 紙張上方的「撕邊孔洞」裝飾,讓診斷單更像實體單據(純視覺) -->
       <div class="sheet__perf"></div>
 
+      <!-- 故障碼印章:像蓋章一樣顯示一組診斷代碼 -->
       <!-- Fault-code stamp -->
       <div class="stamp">
+        <!-- 固定標籤文字(例:CODE) -->
         <span class="stamp__label label" data-ui="label_code"></span>
+        <!-- 實際代碼,由 app.js 填入 -->
         <span id="result-code" class="stamp__code"></span>
       </div>
 
+      <!-- 結果區的小標題(固定文案) -->
       <p class="result-heading label" data-ui="result_heading"></p>
+      <!-- 診斷名稱(這次測驗測出來的類型名),由 app.js 填入 -->
       <h1 id="result-name" class="h1"></h1>
+      <!-- 一句話總結,由 app.js 填入 -->
       <p id="result-summary" class="muted result-summary"></p>
 
+      <!-- 以下每一個 .row 都是診斷單的一個欄位:固定標籤(label_*) + 動態內容(result-*) -->
+
+      <!-- 症狀:用 <ul> 條列多項,app.js 會在 #result-symptoms 內塞入多個 <li> -->
       <!-- Symptoms -->
       <div class="row">
         <p class="label" data-ui="label_symptoms"></p>
         <ul id="result-symptoms" class="bullets"></ul>
       </div>
 
+      <!-- 隱藏優勢:一段正面描述 -->
       <!-- Hidden strength -->
       <div class="row">
         <p class="label" data-ui="label_hidden_strength"></p>
         <p id="result-strength" class="body"></p>
       </div>
 
+      <!-- 主要風險:label--risk 讓這個標籤用警示樣式(通常偏紅)凸顯出來 -->
       <!-- Main risk -->
       <div class="row">
         <p class="label label--risk" data-ui="label_main_risk"></p>
         <p id="result-risk" class="body"></p>
       </div>
 
+      <!-- 常見藉口:同樣是條列,用 .quotes 樣式呈現像引言的句子 -->
       <!-- Common excuses -->
       <div class="row">
         <p class="label" data-ui="label_excuses"></p>
         <ul id="result-excuses" class="quotes"></ul>
       </div>
 
+      <!-- 變通方法 / 對策建議 -->
       <!-- Workaround -->
       <div class="row">
         <p class="label" data-ui="label_workaround"></p>
         <p id="result-workaround" class="workaround"></p>
       </div>
 
+      <!-- 相容性:用兩個 chip(小標籤)表示「跟誰合得來」與「跟誰會衝突」 -->
       <!-- Compatibility -->
       <div class="row">
         <p class="label" data-ui="label_compatibility"></p>
         <div class="chips">
+          <!-- chip--pair:速配對象。chip__k 是固定小標,chip__v 由 app.js 填入對象名 -->
           <span class="chip chip--pair">
             <span class="chip__k" data-ui="label_pairs_with"></span>
             <span id="result-pairs" class="chip__v"></span>
           </span>
+          <!-- chip--clash:相剋對象 -->
           <span class="chip chip--clash">
             <span class="chip__k" data-ui="label_clashes_with"></span>
             <span id="result-clashes" class="chip__v"></span>
           </span>
         </div>
+        <!-- 相容性的補充說明文字 -->
         <p id="result-compat-note" class="body muted"></p>
       </div>
 
+      <!-- 主考官評語:左邊放小貓頭,右邊放一段像門診醫師寫的吐槽評語 -->
       <!-- Examiner callout -->
       <div class="examiner">
         <svg class="cat cat--sm" viewBox="0 0 100 100" aria-hidden="true"><use href="#cat-head"/></svg>
@@ -173,21 +261,28 @@
         </div>
       </div>
 
+      <!-- 動作按鈕區:複製結果、重新測驗 -->
       <!-- Actions -->
       <div class="actions">
+        <!-- 複製:app.js 監聽它,把診斷結果複製到剪貼簿(通常會跳出下方的 toast 提示) -->
         <button type="button" id="copy-btn" class="btn btn--primary" data-ui="copy_button"></button>
+        <!-- 重新開始:回到介紹頁、重置作答 -->
         <button type="button" id="restart-btn" class="btn btn--ghost" data-ui="restart_button"></button>
       </div>
     </section>
 
+    <!-- 保險用的錯誤畫面:萬一 data.js 沒載到、CLINIC_DATA 不存在,就顯示這個而不是白畫面 -->
     <!-- Defensive fallback if CLINIC_DATA is missing -->
     <section id="view-error" class="view card" hidden>
       <h1 class="h1">⚠︎</h1>
+      <!-- 錯誤訊息文字由 app.js 在偵測到資料缺失時填入 -->
       <p class="body" id="error-msg"></p>
     </section>
 
   </main>
 
+  <!-- 複製成功的浮動提示(toast):平常隱藏,按下複製後由 app.js 短暫顯示 -->
+  <!-- role="status" + aria-live 讓讀螢幕者也能得知「已複製」 -->
   <!-- Copy toast -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 

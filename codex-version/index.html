@@ -1,39 +1,87 @@
+<!--
+  這個檔案在做什麼:
+  這是 CODEX 版「橘貓人格診斷所」的 HTML 外殼(骨架)。
+  它本身幾乎不放內容,真正的畫面(問題、選項、結果...)都是由 JS 動態產生的。
+  流程大概是:瀏覽器載入這個 HTML -> 套用 src/styles.css 樣式 -> 執行 src/app.js,
+  app.js 會把內容塞進下面那個 id="app" 的 <main> 區塊裡。
+  所以你會看到很多空殼標籤(例如空的 <select> 和空的 <main>),它們是預留給 JS 填內容的位置。
+-->
+<!-- doctype 宣告:告訴瀏覽器這是 HTML5 文件 -->
 <!doctype html>
+<!-- lang="zh-Hant" 表示這頁主要語言是繁體中文(對 SEO 與無障礙閱讀器有幫助) -->
 <html lang="zh-Hant">
+  <!-- head:放「給瀏覽器看」的設定資料,不會直接顯示在畫面上(編碼、視窗設定、標題、樣式表) -->
   <head>
+    <!-- charset=utf-8:設定文字編碼,確保中文等字元不會變亂碼 -->
     <meta charset="utf-8" />
+    <!-- viewport:讓畫面在手機上正確縮放(寬度跟著裝置螢幕走,初始縮放 1 倍),做 RWD 必備 -->
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- description:給搜尋引擎看的網頁簡介,可能出現在搜尋結果的摘要 -->
     <meta name="description" content="橘貓人格診斷所：人生故障 16 型" />
+    <!-- title:顯示在瀏覽器分頁標籤上的文字 -->
     <title>橘貓人格診斷所：人生故障 16 型</title>
+    <!-- 載入外部 CSS 樣式表(畫面的外觀都靠這個檔) -->
     <link rel="stylesheet" href="src/styles.css" />
   </head>
+  <!-- body:畫面上真正看得到的內容都放在這裡 -->
   <body>
+    <!-- page-shell:整頁的最外層容器,通常用來控制版面寬度、置中與整體間距 -->
     <div class="page-shell">
+      <!-- site-header:頁面最上方的頁首,裡面放品牌 logo 與右上角的語言切換 -->
       <header class="site-header">
+        <!--
+          brand:左上角的品牌連結(點了會回首頁)。
+          data-action="home" 是給 app.js 用的標記,JS 會抓這個屬性來判斷「點擊要回首頁」。
+          aria-label 提供給螢幕閱讀器朗讀的替代文字。
+        -->
         <a class="brand" href="#" data-action="home" aria-label="Orange Cat Personality Clinic">
+          <!-- brand-mark:純裝飾用的橘貓圖示(用幾個 span 拼出耳朵、臉、眼睛)。aria-hidden="true" 代表它對閱讀器隱藏,不必朗讀 -->
           <span class="brand-mark" aria-hidden="true">
+            <!-- 兩隻耳朵(左、右),外觀由 CSS 畫出 -->
             <span class="cat-ear left"></span>
             <span class="cat-ear right"></span>
+            <!-- 貓臉,裡面再放兩顆眼睛 -->
             <span class="cat-face">
+              <!-- 兩顆眼睛 -->
               <span class="cat-eye"></span>
               <span class="cat-eye"></span>
             </span>
           </span>
+          <!--
+            brand-text:品牌文字。
+            data-i18n="landingTitle" 是多國語言(i18n)的標記:app.js 會依目前語言,
+            用對應的翻譯字串替換掉這裡的文字。標籤裡先寫的中文是預設/後備文字。
+          -->
           <span class="brand-text" data-i18n="landingTitle">橘貓人格診斷所：人生故障 16 型</span>
         </a>
+        <!-- language-control:語言切換區。用 <label> 包住文字與下拉選單,點文字也能聚焦到選單 -->
         <label class="language-control">
+          <!-- 「語言」這兩個字也會被 i18n 依目前語言替換 -->
           <span data-i18n="languageLabel">語言</span>
+          <!-- 空的下拉選單:選項(中文、English...)由 app.js 在執行時用 JS 動態加進去 -->
           <select id="languageSelect"></select>
         </label>
       </header>
 
+      <!--
+        這是整個 App 的「主舞台」,目前是空的。
+        app.js 會抓 id="app" 這個元素,把所有畫面(開始頁、題目、結果頁)動態渲染進來。
+        tabindex="-1" 讓這塊區域可以用程式呼叫 .focus() 來聚焦(方便切換畫面後把焦點移過來),
+        但不會被使用者用 Tab 鍵一般地選到。
+      -->
       <main id="app" class="app" tabindex="-1"></main>
 
+      <!-- site-footer:頁尾。data-i18n="footer" 表示這段文字一樣會被多國語言系統依語言替換 -->
       <footer class="site-footer" data-i18n="footer">
         本診斷所不負責準確性、復原狀況或個人成長。
       </footer>
     </div>
 
+    <!--
+      載入主程式 app.js,這是整個 App 的進入點(會負責渲染畫面、處理點擊、切換語言等)。
+      type="module" 代表用 ES Module 方式載入(可以用 import/export),且預設會等 HTML 解析完才執行,
+      所以放在 body 最後面、抓得到上面的元素是安全的。
+    -->
     <script type="module" src="src/app.js"></script>
   </body>
 </html>
